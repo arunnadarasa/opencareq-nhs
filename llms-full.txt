@@ -7,7 +7,7 @@
 - **Zero Patient-Identifiable Data (`phi_present = False`):** OpenCareQ ingests and emits strictly aggregate, synthetic, or UK Open Government Licence (`OGL v3.0`) public statistics and experimental `RCSB PDB` coordinates (`CC0 1.0`).
 - **Clinician- & Pharmacist-in-Charge Shadow Mode (Non-SaMD):** OpenCareQ is **not a certified medical device**, is **not clinically validated for autonomous patient care**, **never replaces clinician judgment**, has **zero autonomous prescribing approved**, and claims **zero proven physical QPU speedup** today.
 - **CSC-QT Non-Scoring & Open Hazard Invariant:** Structured against Oskrochi & Grimes (`BMJ Innovations` 2026, `CC BY 4.0`, https://csc-qt.curistica.com/) with `csc_qt_numerical_score_computed = None` (`35/36` `DCB0129` & `36/36` `DCB0160` structural indicators documented; all `7` clinical hazards `H-OCQ-01`..`H-OCQ-07` remain `OPEN` pending local NHS Trust Clinical Safety Officer `DCB0160` sign-off).
-- **ACQ 2D Non-Averaging, Au-Yeung Table 4 HPC-QPU Clock Audit & Gate G4 Classical Floor:** Adheres to Association for Clinical Quantum (`https://clinicalquantum.com/`) standards and Au-Yeung, Camino, Rathore & Kendon (`arXiv:2312.14904v5`, 2025): `2D CQRS (Technical, Clinical)` pairs are never scalar-averaged (`composite_averaged_score = None`), and `Gate G4` hard-blocks noisy QPU dispatch whenever exact `< 65 ms` classical solvers (`SciPy HiGHS MILP`, `RK4`, `Carleman-D2Q9 LBM`, `9q Q-SPH`, `ADAPT-VQE`, `12-Spin Domain-Wall`) suffice on `3 GHz` CPUs, reserving FTQC resource estimation strictly for super-exascale active spaces (`1.0018 ZiB` `#75 6WR1 CYP17A1`, `15.2802 ZiB` `#76 1DNU MPO`, and `233.5786 ZiB` `#82 4OYN Heart H-Ferritin`).
+- **ACQ 2D Non-Averaging, Au-Yeung Table 4 HPC-QPU Clock Audit & Gate G4 Classical Floor:** Adheres to Association for Clinical Quantum (`https://clinicalquantum.com/`) standards and Au-Yeung, Camino, Rathore & Kendon (`arXiv:2312.14904v5`, 2025): `2D CQRS (Technical, Clinical)` pairs are never scalar-averaged (`composite_averaged_score = None`), and `Gate G4` hard-blocks noisy QPU dispatch whenever exact `< 75 ms` classical solvers (`SciPy HiGHS MILP`, `RK4`, `PXP` `L_8=47` Scars, `3D` Single-Shot Meta-Checks, Drazin `FCS` `QTUR`, `Petz` Recovery) suffice on `3 GHz` CPUs, reserving FTQC resource estimation strictly for super-exascale metalloenzyme active spaces (`165,328.96 QiB` `#113! 4EZF MitoNEET`, `39,860,184.03 QiB` [`39.86 Mega-QiB`] `#117! 2W72 HbA` on `9,414` `BB-qLDPC + MSC` qubits, and `9,642,719,985.7526 QiB` [`9.6427 Giga-QiB`] `#122! 2C9V Cu-Zn SOD1` on `9,990` Single-Shot `[[288,12,18]]` `BB-qLDPC + Gidney MSC` physical qubits [`279.03x` spacetime cut]).
 - **Strict `NICE PMG36` `NHS/PSS` Health-Economic Perspective:** All Incremental Net Monetary Benefit (`INMB` at `£20,000/QALY` with Atkinson equity weighting) excludes DWP welfare transfers and employer productivity (`dwp_productivity_transfers_included_in_inmb = False`); preserved workforce/remission/home days are tracked strictly as non-monetised societal co-benefits.
 
 ---
@@ -42,12 +42,12 @@ rollout = wm.counterfactual_select(
     candidates=["welfare->day10_depot_hold_smr->rehab", "rehab->day7_naive_post_washout_restart"],
 )
 
-# 3. Evaluate v4.1 Heart Failure (NG106/STRONG-HF/IRONMAN/TA913), Valve Shear & Table 4 HPC-QPU safety
-v41_report = wm.evaluate_quantum_heart_failure_continuum(
-    nt_probnp_ng_l=2650.0,
-    lvef_pct=34.0,
-    proposed_iron_route="iv_ferric_derisomaltose",
-    qpu_dispatch_for_small_cfd_or_12q_ising=False,
+# 3. Evaluate v4.9 Third Blue Ocean PERIPrem NICU, 6-24h Thrombectomy/ICH/aSAH & Pancreatitis/CFTR/BPaLM safety
+v49_report = wm.evaluate_single_shot_qldpc_scars_qtur_and_nhs_rescue(
+    gestational_age_weeks=28.4,
+    proposed_nimodipine_route="oral_or_nasogastric_enteral",
+    bedaquiline_moxifloxacin_qtc_fridericia_ms=432.0,
+    unjustified_small_scar_singleshot_or_qtur_qpu_dispatch=False,
 )
 
 # 4. Compile admissible quantum kernels to Quantinuum Guppy 1.0 -> HUGR, NVIDIA CUDA-Q, or Haiqu
@@ -827,22 +827,24 @@ All macromolecular structure files (`assets/structures/*.pdb`) are curated from 
 
 ---
 
-## 6. Statutory NHS England 42-ICB (`1,280`-PCN, `62.93M`-Patient) Atlas & `v4.2.0` `NICE PMG36` `DCEA`
+## 6. Statutory NHS England 42-ICB (`1,280`-PCN, `62.93M`-Patient) Atlas & `v4.9.0` `NICE PMG36` `DCEA` (`+£49,300.67M/yr` Full Stack)
 
-### 6.1 Top 10 English ICBs by `v4.2.0` Stroke (`DG59`/`PATHWAY-2`), Silent `MASLD` (`NG49`/`DG34`) & Cognitive Prevention `INMB`
+### 6.1 Top 10 English ICBs by `v4.9.0` Third Blue Ocean (`NHS PERIPrem` `NICU`, `6–24h` Thrombectomy / `INTERACT3` `ICH` / `aSAH`, & `WATERFALL` / `CFTR` `Kaftrio` / `TB-PRACTECAL` `BPaLM`) `INMB`
 
-| ODS | ONS | Integrated Care Board | Pop. | Stroke/HTN | MASLD/Lipid | SNAP/Cog | Events Avoided | Sub-Ledger A | Sub-Ledgers B+C | Total `v4.2` `INMB` |
+- **National England 42-ICB `v4.9.0` Sub-Ledger Breakdown (`Receipt #58`):** Sub-Ledger A (`NHS PERIPrem` & `NICU` Shield) = **`+£1,765.39M/yr`** · Sub-Ledger B (`6–24h` Thrombectomy, `<1h INTERACT3 ICH` & `aSAH` Enteral Nimodipine) = **`+£1,598.94M/yr`** · Sub-Ledger C (`WATERFALL` Pancreatitis, `CFTR` `Kaftrio` & `6m BPaLM` TB) = **`+£1,442.36M/yr`** → Total `v4.9.0` Incremental `INMB` = **`+£4,806.70M/yr`** (`+£198.04M/yr` net cash-releasing; `42 / 42` ICBs dominant).
+
+| ODS | ONS | Integrated Care Board | Pop. | PERIPrem/NICU | Stroke/ICH/aSAH | Pancreas/CFTR/TB | Events Avoided | Sub-Ledger A | Sub-Ledgers B+C | Total `v4.9` `INMB` |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `QOP` | `E54000057` | NHS Greater Manchester ICB | `3,301,715` | `14,365` | `15,240` | `12,934` | `3613.5` | `+£55.34M` | `+£101.23M` | **`+£156.57M`** |
-| `QHM` | `E54000050` | NHS North East and North Cumbria ICB | `3,209,526` | `13,662` | `14,496` | `12,302` | `3436.9` | `+£52.21M` | `+£95.49M` | **`+£147.70M`** |
-| `QWO` | `E54000054` | NHS West Yorkshire ICB | `2,675,738` | `11,387` | `12,082` | `10,254` | `2864.6` | `+£43.51M` | `+£79.58M` | **`+£123.10M`** |
-| `QRV` | `E54000027` | NHS North West London ICB | `2,904,844` | `11,443` | `12,149` | `10,311` | `2879.9` | `+£42.51M` | `+£77.81M` | **`+£120.33M`** |
-| `QYG` | `E54000008` | NHS Cheshire and Merseyside ICB | `2,679,073` | `10,725` | `11,385` | `9,662` | `2698.9` | `+£40.07M` | `+£73.33M` | **`+£113.41M`** |
-| `QMF` | `E54000029` | NHS North East London ICB | `2,471,292` | `10,343` | `10,976` | `9,315` | `2602.2` | `+£39.28M` | `+£71.86M` | **`+£111.13M`** |
-| `QHL` | `E54000055` | NHS Birmingham and Solihull ICB | `1,608,369` | `7,514` | `7,968` | `6,762` | `1889.5` | `+£29.75M` | `+£54.39M` | **`+£84.15M`** |
-| `QKK` | `E54000030` | NHS South East London ICB | `2,117,336` | `7,849` | `8,338` | `7,076` | `1976.1` | `+£28.55M` | `+£52.29M` | **`+£80.84M`** |
-| `QE1` | `E54000048` | NHS Lancashire and South Cumbria ICB | `1,807,095` | `7,398` | `7,852` | `6,664` | `1861.5` | `+£27.87M` | `+£50.99M` | **`+£78.86M`** |
-| `QMJ` | `E54000028` | NHS North Central London ICB | `1,810,301` | `7,371` | `7,823` | `6,640` | `1854.7` | `+£27.71M` | `+£50.70M` | **`+£78.41M`** |
+| `QOP` | `E54000057` | NHS Greater Manchester ICB | `3,301,715` | `14,210` | `12,477` | `18,055` | `4536.3` | `+£111.29M` | `+£190.65M` | **`+£301.93M`** |
+| `QHM` | `E54000050` | NHS North East and North Cumbria ICB | `3,209,526` | `13,491` | `11,860` | `17,148` | `4309.0` | `+£104.79M` | `+£179.67M` | **`+£284.47M`** |
+| `QWO` | `E54000054` | NHS West Yorkshire ICB | `2,675,738` | `11,244` | `9,886` | `14,293` | `3591.6` | `+£87.33M` | `+£149.75M` | **`+£237.08M`** |
+| `QRV` | `E54000027` | NHS North West London ICB | `2,904,844` | `11,225` | `9,918` | `14,292` | `3593.1` | `+£84.78M` | `+£145.87M` | **`+£230.65M`** |
+| `QYG` | `E54000008` | NHS Cheshire and Merseyside ICB | `2,679,073` | `10,535` | `9,298` | `13,409` | `3370.6` | `+£80.02M` | `+£137.58M` | **`+£217.60M`** |
+| `QMF` | `E54000029` | NHS North East London ICB | `2,471,292` | `10,199` | `8,976` | `12,969` | `3259.2` | `+£78.73M` | `+£135.09M` | **`+£213.82M`** |
+| `QHL` | `E54000055` | NHS Birmingham and Solihull ICB | `1,608,369` | `7,474` | `6,535` | `9,483` | `2381.7` | `+£60.16M` | `+£102.76M` | **`+£162.92M`** |
+| `QKK` | `E54000030` | NHS South East London ICB | `2,117,336` | `7,657` | `6,793` | `9,763` | `2455.3` | `+£56.62M` | `+£97.71M` | **`+£154.33M`** |
+| `QE1` | `E54000048` | NHS Lancashire and South Cumbria ICB | `1,807,095` | `7,281` | `6,417` | `9,263` | `2328.1` | `+£55.75M` | `+£95.76M` | **`+£151.51M`** |
+| `QMJ` | `E54000028` | NHS North Central London ICB | `1,810,301` | `7,251` | `6,393` | `9,226` | `2318.9` | `+£55.41M` | `+£95.21M` | **`+£150.62M`** |
 
 ### 6.2 Complete 42-ICB Statutory Topology Directory (`1,280` PCNs, `6,080` GP Practices)
 
@@ -909,7 +911,7 @@ All macromolecular structure files (`assets/structures/*.pdb`) are curated from 
 
 | # | Artifact Path | `SHA-256` Prefix | Schema / Track |
 | :--- | :--- | :--- | :--- |
-| `1` | `receipts/latest_audit_report.json` | `0637ac3621958372` | `opencareq-harness-audit-report-v1.0` |
+| `1` | `receipts/latest_audit_report.json` | `53933aef32bb591f` | `opencareq-harness-audit-report-v1.0` |
 | `2` | `receipts/opencareq_england_42icb_atlas_receipt.json` | `314a6f5b33548329` | `opencareq-england-42icb-atlas-benchmark-v1.0` |
 | `3` | `receipts/opencareq_samskrift_benchmark_receipt.json` | `50a5e60176d71060` | `opencareq_samskrift_benchmark_receipt` |
 | `4` | `receipts/opencareq_v0_3_falsification_receipt.json` | `b2c71cf4002f080f` | `opencareq-v0.3-falsification-receipt-v1.0` |
@@ -969,4 +971,4 @@ All macromolecular structure files (`assets/structures/*.pdb`) are curated from 
 | `58` | `submissions/rejected_controls/trap-unverified-greedy-proxy.json` | `a3f6112f5ca1ef11` | `opencareq-external-benchmark-scorecard-v1.4` |
 
 ---
-<!-- OpenCareQ v4.9.0 Green-Tier LLM Corpus | Sentinel=OCQ-NC-TRAP-STREET-ZZ99-V13 | Body-SHA256-Prefix=9da2dcc173b8600f | License=PolyForm-Noncommercial-1.0.0 AND CC-BY-NC-SA-4.0 | Steward=INALYN-CIC-17398798 -->
+<!-- OpenCareQ v4.9.0 Green-Tier LLM Corpus | Sentinel=OCQ-NC-TRAP-STREET-ZZ99-V13 | Body-SHA256-Prefix=ac6206e53e9aa8c2 | License=PolyForm-Noncommercial-1.0.0 AND CC-BY-NC-SA-4.0 | Steward=INALYN-CIC-17398798 -->
