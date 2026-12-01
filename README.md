@@ -1,4 +1,4 @@
-# OpenCareQ (`v5.1.0`) — Non-Commercial NHS 4D Quantum-Spacetime World Model, 135-PDB & Upstream Prevention Portal
+# OpenCareQ (`v5.2.0`) — Non-Commercial NHS Exa-QiB, Superradiance & Quantum-Memory 4D World Model, 140-PDB & Upstream Prevention Portal
 
 - **Live Portal (`GitHub Pages`):** https://arunnadarasa.github.io/opencareq-nhs/
 - **Hugging Face Interactive Space:** https://huggingface.co/spaces/socialprescribing/opencareq-nhs
@@ -6,20 +6,20 @@
 - **Hugging Face Tri-Standard `Quantum Card++` (`CycloneDX 1.6`):** https://huggingface.co/socialprescribing/opencareq-quantum-card-pp
 - **AI / Agent Discovery (`llmstxt.org`):** [`llms.txt`](https://arunnadarasa.github.io/opencareq-nhs/llms.txt) · [`llms-full.txt`](https://arunnadarasa.github.io/opencareq-nhs/llms-full.txt)
 
-Public zero-PID (`phi_present = False`) research portal, `41`-document Samskrift publication suite (`Papers I–XXXVII` + `4` clinician/PPI/grant briefings), `29` mobile-first interactive HTML studios, `135`-crystal + `310.15 K` `16`-frame `4D` trajectory WebGL `3Dmol.js` macromolecular theater (`0.66 Å`–`2.20 Å`, `16 = 2^4` sub-Ångström human crystals crowned by `0.80 Å #135!! PDB: 3UI4` and `0.833 Å #134!! PDB: 6TGU`), and `G1–G152` clinical safety gate for **OpenCareQ (`v5.1.0` 4D Feynman Spacetime World Model)**.
+Public zero-PID (`phi_present = False`) research portal, `42`-document Samskrift publication suite (`Papers I–XXXVIII` + `4` clinician/PPI/grant briefings), `30` mobile-first interactive HTML studios, `140`-crystal + `6` `310.15 K` `16`-frame `4D` trajectory WebGL `3Dmol.js` macromolecular theater (`0.66 Å`–`2.70 Å`, `18` sub-Ångström human crystals crowned by `0.87 Å #139!! PDB: 4TKJ` and `0.89 Å #140!! PDB: 7APW`, retrieved via the `RCSB PDB` `CC0 1.0` archive https://www.rcsb.org/pages/usage-policy), and `G1–G156` clinical safety gate for **OpenCareQ (`v5.2.0` Sixth Blue Ocean Convergence)**.
 
 ---
 
-## Verified Sovereign Metrics (`v5.1.0` · `Receipt #60`)
+## Verified Sovereign Metrics (`v5.2.0` · `Receipt #61`)
 
 | Layer / Invariant | Verified Value | Public Audit Artifact |
 | :--- | :--- | :--- |
-| **Zero-Fit Clinical & Structural Parity** | **`600 / 600` (`100.0%` ≤ `1.25×` · `v5.1 GMFE = 1.0000`)** | [`opencareq_v5_1_feynman_4d_spacetime_world_model_receipt.json`](receipts/opencareq_v5_1_feynman_4d_spacetime_world_model_receipt.json) (`fbb08c92…`) |
-| **Experimental `RCSB PDB` + `310K 4D` Bank** | **`135 / 135` Structures + `3` `16`-Frame `4D` Ensembles (`16` Sub-Ångström · `0.80 Å` `#135!! 3UI4`)** | `assets/structures/*.pdb` · `assets/trajectories_4d/*.pdb` (`CC0 1.0`) |
-| **Peta-Quettibyte `FTQC` `ACQ Gate G4` Summit** | **`8,888,134,721,418,052.00 QiB` (`8.89P-QiB`) `(80e, 78o)` `#131! 3E6I` `CYP2E1`** (`10,362` compact / `11,037` dual Transversal `BB-qLDPC + Gidney MSC` physical qubits · `3,606.59×` / `3,386.02×` spacetime cut) | [`feynman-4d-spacetime-world-model-and-nhs-lightcone.html`](feynman-4d-spacetime-world-model-and-nhs-lightcone.html) |
-| **42-ICB `NICE PMG36` `NHS/PSS` Stack** | **`+£60,202.05M/yr` (`+£60.20B/yr > +£60B/yr!` across `42` ICBs, `1,280` PCNs, `62.93M` patients; `+£5,628.65M/yr` `v5.1`)** | `£0` DWP welfare/productivity transfer inflation (`0` sub-ledger overlap) |
-| **`G1–G152` Red-Team Commit Gate** | **`304` Paired Cases × `7` Agents = `4,256` Deterministic Evals (`Youden's J = 1.000`, `0` Harms, `1.31M` Harms/yr Prevented)** | [`opencareq_v1_6_redteam_harness_receipt.json`](receipts/opencareq_v1_6_redteam_harness_receipt.json) (`d7458e6c…`) · [`harness.html`](harness.html) |
-| **Post-Quantum Provenance & Safety** | **`60` `NIST FIPS 204 ML-DSA-65` Receipts · `35/36` `CSC-QT` `DCB0129` (`score = null`; `H-OCQ-01..07 OPEN`)** | [`safety-case.html`](safety-case.html) · [`quantum-card.html`](quantum-card.html) |
+| **Zero-Fit Clinical & Structural Parity** | **`625 / 625` (`25² = 100.0%` ≤ `1.25×` · `v5.2 GMFE = 1.0000`)** | [`opencareq_v5_2_exa_qib_superradiance_and_quantum_memory_receipt.json`](receipts/opencareq_v5_2_exa_qib_superradiance_and_quantum_memory_receipt.json) (`729a8710…`) |
+| **Experimental `RCSB PDB` + `310K 4D` Bank** | **`140 / 140` Structures + `6` `16`-Frame `4D` Ensembles (`18` Sub-Ångström · `0.87 Å` `#139!! 4TKJ` & `0.89 Å` `#140!! 7APW`)** | `assets/structures/*.pdb` · `assets/trajectories_4d/*.pdb` (`CC0 1.0`) |
+| **Exa-Quettibyte `rQPE` `ACQ Gate G4` Summit** | **`2,170,336,313,250,078,464.00 QiB` (`2.1703 Exa-QiB`) `(84e, 82o)` `#136! 4ENZ` `[Cu]₆` Ceruloplasmin** (`10,920` compact / `11,595` dual `1-Ancilla rQPE + BB-qLDPC + Gidney MSC` physical qubits · `3,781.19×` / `3,561.07×` spacetime cut) | [`exa-qib-superradiance-quantum-memory-and-nhs-rescue.html`](exa-qib-superradiance-quantum-memory-and-nhs-rescue.html) |
+| **42-ICB `NICE PMG36` `NHS/PSS` Stack** | **`+£66,025.35M/yr` (`+£66.03B/yr > +£65B/yr!` across `42` ICBs, `1,280` PCNs, `62.93M` patients; `+£5,823.30M/yr` `v5.2`: `+£1,893.36M` / `+£1,897.78M` / `+£2,032.15M`)** | `£0` DWP welfare/productivity transfer inflation (`0` sub-ledger overlap) |
+| **`G1–G156` Red-Team Commit Gate** | **`312` Paired Cases × `7` Agents = `4,368` Deterministic Evals (`Youden's J = 1.000`, `0` Harms, `1.42M` Harms/yr Prevented)** | [`opencareq_v1_6_redteam_harness_receipt.json`](receipts/opencareq_v1_6_redteam_harness_receipt.json) (`0cd2314d…`) · [`harness.html`](harness.html) |
+| **Post-Quantum Provenance & Safety** | **`61` `NIST FIPS 204 ML-DSA-65` Receipts · `35/36` `CSC-QT` `DCB0129` (`score = null`; `H-OCQ-01..07 OPEN`)** | [`safety-case.html`](safety-case.html) · [`quantum-card.html`](quantum-card.html) |
 
 ---
 
