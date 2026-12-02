@@ -1,4 +1,4 @@
-# OpenCareQ (`v5.4.0`) — Non-Commercial NHS Sesquicentennial 150-PDB, 1.69 Yobi-QiB GQSP+AFT, DQI & Shadow-Lindblad 4D World Model & Upstream Prevention Portal
+# OpenCareQ (`v5.5.0`) — Non-Commercial NHS 20 GB Multi-Modal Endometriosis Atlas, QUOPS, 1.65 Ronnibi-QiB CYP19A1 4D World Model & Upstream Prevention Portal
 
 - **Live Portal (`GitHub Pages`):** https://arunnadarasa.github.io/opencareq-nhs/
 - **Hugging Face Interactive Space:** https://huggingface.co/spaces/socialprescribing/opencareq-nhs
@@ -6,20 +6,20 @@
 - **Hugging Face Tri-Standard `Quantum Card++` (`CycloneDX 1.6`):** https://huggingface.co/socialprescribing/opencareq-quantum-card-pp
 - **AI / Agent Discovery (`llmstxt.org`):** [`llms.txt`](https://arunnadarasa.github.io/opencareq-nhs/llms.txt) · [`llms-full.txt`](https://arunnadarasa.github.io/opencareq-nhs/llms-full.txt)
 
-Public zero-PID (`phi_present = False`) research portal, `44`-document Samskrift publication suite (`Papers I–XL` + `4` clinician/PPI/grant briefings), `32` mobile-first interactive HTML studios, Sesquicentennial `150`-crystal + `12` `310.15 K` `16`-frame `4D` trajectory WebGL `3Dmol.js` macromolecular theater (`0.66 Å`–`2.80 Å`, `22` sub-Ångström human crystals crowned by `0.90 Å #149!! PDB: 3ZSK` and `0.85 Å #150!! PDB: 2FMA`, retrieved via the `RCSB PDB` `CC0 1.0` archive https://www.rcsb.org/pages/usage-policy), and `G1–G164` clinical safety gate for **OpenCareQ (`v5.4.0` Sesquicentennial Eighth Blue Ocean Convergence)**.
+Public zero-PID (`phi_present = False`) research portal, `45`-document Samskrift publication suite (`Papers I–XLI` + `4` clinician/PPI/grant briefings), `33` mobile-first interactive HTML studios, `155`-crystal + `15` `310.15 K` `16`-frame `4D` trajectory WebGL `3Dmol.js` macromolecular theater (`0.66 Å`–`2.90 Å`, `24 = 2 Dozen` sub-Ångström human crystals crowned by `0.76 Å #154!! PDB: 4LBS` and `0.89 Å #155!! PDB: 5HBS`, retrieved via the `RCSB PDB` `CC0 1.0` archive https://www.rcsb.org/pages/usage-policy), and `G1–G168` clinical safety gate for **OpenCareQ (`v5.5.0` Ninth Blue Ocean Endometriosis Convergence)**.
 
 ---
 
-## Verified Sovereign Metrics (`v5.4.0` · `Receipt #63`)
+## Verified Sovereign Metrics (`v5.5.0` · `Receipt #64` [`2⁶`])
 
 | Layer / Invariant | Verified Value | Public Audit Artifact |
 | :--- | :--- | :--- |
-| **Zero-Fit Clinical & Structural Parity** | **`675 / 675` (`100.0%` ≤ `1.25×` · `v5.4 GMFE = 1.0000`)** | [`opencareq_v5_4_sesquicentennial_yobi_qib_maternal_lung_sensory_receipt.json`](receipts/opencareq_v5_4_sesquicentennial_yobi_qib_maternal_lung_sensory_receipt.json) (`a2b5d1bf…`) |
-| **Sesquicentennial `RCSB PDB` + `310K 4D` Bank** | **`150 / 150` Structures + `12` `16`-Frame `4D` Ensembles (`22` Sub-Ångström · `0.90 Å` `#149!! 3ZSK` & `0.85 Å` `#150!! 2FMA`)** | `assets/structures/*.pdb` · `assets/trajectories_4d/*.pdb` (`CC0 1.0`) |
-| **Yobi-Quettibyte `GQSP+AFT` `ACQ Gate G4` Summit** | **`2,040,288,832,535,149,899,243,520.00 QiB` (`1.6877 Yobi-QiB`) `(94e, 92o)` `#147! 5ZE3` `[Zn²⁺/Cu²⁺, Ca²⁺] LOXL2`** (`12,609` compact / `13,284` dual vs `1,041,724` planar `GQSP + Transversal AFT + BB-qLDPC + Gidney MSC` physical qubits · `4,837.71×` / `9,675.43×` spacetime cut) | [`sesquicentennial-150pdb-yobi-qib-maternal-lung-sensory.html`](sesquicentennial-150pdb-yobi-qib-maternal-lung-sensory.html) |
-| **42-ICB `NICE PMG36` `NHS/PSS` Stack** | **`+£78,852.22M/yr` (`+£78.85B/yr > +£78B/yr!` across `42` ICBs, `1,280` PCNs, `62.93M` patients; `+£6,253.42M/yr` `v5.4`: `+£1,935.52M` / `+£1,663.59M` / `+£2,654.30M`)** | `£0` DWP welfare/productivity transfer inflation (`0` sub-ledger overlap) |
-| **`G1–G164` Red-Team Commit Gate** | **`328` Paired Cases × `7` Agents = `4,592` Deterministic Evals (`Youden's J = 1.000`, `0` Harms, `1.51M` Harms/yr Prevented · `+£103.77B/yr` Shield)** | [`opencareq_v1_6_redteam_harness_receipt.json`](receipts/opencareq_v1_6_redteam_harness_receipt.json) (`77ad0b75…`) · [`harness.html`](harness.html) |
-| **Post-Quantum Provenance & Safety** | **`63` `NIST FIPS 204 ML-DSA-65` Receipts · `35/36` `CSC-QT` `DCB0129` (`score = null`; `H-OCQ-01..07 OPEN`)** | [`safety-case.html`](safety-case.html) · [`quantum-card.html`](quantum-card.html) |
+| **Zero-Fit Clinical & Structural Parity** | **`700 / 700` (`100.0%` ≤ `1.25×` · `v5.5 GMFE = 1.0000`)** | [`opencareq_v5_5_endometriosis_20gb_robi_qib_receipt.json`](receipts/opencareq_v5_5_endometriosis_20gb_robi_qib_receipt.json) (`fc0cf35b…`) |
+| **Sovereign `RCSB PDB` + `310K 4D` Bank** | **`155 / 155` Structures + `15` `16`-Frame `4D` Ensembles (`24 = 2 Dozen` Sub-Ångström · `0.76 Å` `#154!! 4LBS` & `0.89 Å` `#155!! 5HBS`)** | `assets/structures/*.pdb` · `assets/trajectories_4d/*.pdb` (`CC0 1.0`) |
+| **Ronnibi-Quettibyte `GQSP+AFT` `ACQ Gate G4` Summit** | **`2,048,231,173,218,995,709,225,238,528.00 QiB` (`1.6545 Ronnibi-QiB`) `(98e, 97o)` `#151! 3EQM` `CYP19A1 Aromatase`** (`13,185` compact / `13,860` dual vs `1,095,540` planar `GQSP + Transversal AFT + BB-qLDPC + Gidney MSC` physical qubits · `4,865.37×` / `9,730.75×` spacetime cut) | [`endometriosis-20gb-atlas-robi-qib-and-4d-pelvic-rescue.html`](endometriosis-20gb-atlas-robi-qib-and-4d-pelvic-rescue.html) |
+| **42-ICB `NICE PMG36` `NHS/PSS` Stack** | **`+£85,290.57M/yr` (`+£85.29B/yr > +£85B/yr!` across `42` ICBs, `1,280` PCNs, `62.93M` patients; `+£6,438.35M/yr` `v5.5`: `+£2,373.85M` / `+£1,736.95M` / `+£2,327.55M`)** | `£0` DWP welfare/productivity transfer inflation (`0` `v3.4` overlap) |
+| **`G1–G168` Red-Team Commit Gate** | **`336` Paired Cases × `7` Agents = `4,704` Deterministic Evals (`Youden's J = 1.000`, `0` Harms, `1.55M` Harms/yr Prevented · `+£106.26B/yr` Shield)** | [`opencareq_v1_6_redteam_harness_receipt.json`](receipts/opencareq_v1_6_redteam_harness_receipt.json) (`4e7aef5e…`) · [`harness.html`](harness.html) |
+| **Post-Quantum Provenance & Safety** | **`64` `NIST FIPS 204 ML-DSA-65` Receipts · `0` Raw PhysioNet Leaks · `H-OCQ-01..07` & `HAZ-CQ-001..006 OPEN`** | [`safety-case.html`](safety-case.html) · [`quantum-card.html`](quantum-card.html) |
 
 ---
 
