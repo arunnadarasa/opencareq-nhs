@@ -1,12 +1,13 @@
 # OpenCareQ (`v5.8.0`) — Non-Commercial NHS Dyson 5,127-Prototype Funnel, Live Dual-Heron 60q/100q Utility (`ibm_kingston` + `ibm_fez` 14s), 15-Backend Quantinuum Nexus, Landmark 170-PDB 4D World Model & >+£105.62B/yr Upstream Prevention Portal
 
 - **Live Portal (`GitHub Pages`):** https://arunnadarasa.github.io/opencareq-nhs/
+- **1-Page Non-Technical Boardroom Executive Summary (`PDF` & `Samskrift`):** [`OpenCareQ_Clinical_Quantum_Advantage_1Page_Executive_Summary.pdf`](https://arunnadarasa.github.io/opencareq-nhs/OpenCareQ_Clinical_Quantum_Advantage_1Page_Executive_Summary.pdf) · [Samskrift Cloud View](https://samskrift.com/view/6f6e966d-21d6-4f59-8b62-dd9deab52b15/8e9826e3-0643-4aac-bbfb-8035387a93b5)
 - **Hugging Face Interactive Space:** https://huggingface.co/spaces/socialprescribing/opencareq-nhs
 - **Hugging Face 42-ICB (`1,280`-PCN) Parquet & SQL Atlas:** https://huggingface.co/datasets/socialprescribing/opencareq-nhs-42icb-atlas
 - **Hugging Face Tri-Standard `Quantum Card++` (`CycloneDX 1.6`):** https://huggingface.co/socialprescribing/opencareq-quantum-card-pp
 - **AI / Agent Discovery (`llmstxt.org`):** [`llms.txt`](https://arunnadarasa.github.io/opencareq-nhs/llms.txt) · [`llms-full.txt`](https://arunnadarasa.github.io/opencareq-nhs/llms-full.txt)
 
-Public zero-PID (`phi_present = False`, `billable_hqc = 0.0`, `billable_usd = 0.0`) research portal, `48`-document Samskrift publication suite (`Papers I–XLIV` + `4` clinician/PPI/grant briefings), `36` mobile-first interactive HTML studios, `170`-crystal + `24` `310.15 K` `16`-frame `4D` trajectory WebGL `3Dmol.js` macromolecular theater (`0.66 Å`–`2.90 Å`, `30` sub-Ångström human crystals crowned by `Dyson Prototype #5,127 #167! PDB: 8TRW 1.54 Å LIAS Dual-[4Fe-4S]` and `0.78 Å #170!! PDB: 3BCJ AKR1B1+Fidarestat`, retrieved via the `RCSB PDB` `CC0 1.0` archive https://www.rcsb.org/pages/usage-policy), and `G1–G180` clinical safety gate for **OpenCareQ (`v5.8.0` Twelfth Blue Ocean Dyson 5,127-Prototype Funnel & Dual-Heron Utility)**.
+Public zero-PID (`phi_present = False`, `billable_hqc = 0.0`, `billable_usd = 0.0`) research portal, `49`-document Samskrift publication suite (`Papers I–XLIV` + `5` executive/clinician/PPI/grant briefings), `36` mobile-first interactive HTML studios, `170`-crystal + `24` `310.15 K` `16`-frame `4D` trajectory WebGL `3Dmol.js` macromolecular theater (`0.66 Å`–`2.90 Å`, `30` sub-Ångström human crystals crowned by `Dyson Prototype #5,127 #167! PDB: 8TRW 1.54 Å LIAS Dual-[4Fe-4S]` and `0.78 Å #170!! PDB: 3BCJ AKR1B1+Fidarestat`, retrieved via the `RCSB PDB` `CC0 1.0` archive https://www.rcsb.org/pages/usage-policy), and `G1–G180` clinical safety gate for **OpenCareQ (`v5.8.0` Twelfth Blue Ocean Dyson 5,127-Prototype Funnel & Dual-Heron Utility)**.
 
 ---
 
