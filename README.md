@@ -1,4 +1,4 @@
-# OpenCareQ (`v5.8.0`) — Non-Commercial NHS Dyson 5,127-Prototype Funnel, Live Dual-Heron 60q/100q Utility (`ibm_kingston` + `ibm_fez` 14s), 15-Backend Quantinuum Nexus, Landmark 170-PDB 4D World Model & >+£105.62B/yr Upstream Prevention Portal
+# OpenCareQ (`v5.8.0`) — Non-Commercial NHS Empirical Clinical Quantum Advantage: Dyson 5,127-Prototype Funnel, Live Dual-Heron 60q/100q Proof (`ibm_kingston` + `ibm_fez` 14s), 15-Backend Quantinuum Nexus, Landmark 170-PDB 4D World Model & >+£105.62B/yr Upstream Prevention Portal
 
 - **Live Portal (`GitHub Pages`):** https://arunnadarasa.github.io/opencareq-nhs/
 - **1-Page Non-Technical Boardroom Executive Summary (`PDF` & `Samskrift`):** [`OpenCareQ_Clinical_Quantum_Advantage_1Page_Executive_Summary.pdf`](https://arunnadarasa.github.io/opencareq-nhs/OpenCareQ_Clinical_Quantum_Advantage_1Page_Executive_Summary.pdf) · [Samskrift Cloud View](https://samskrift.com/view/6f6e966d-21d6-4f59-8b62-dd9deab52b15/8e9826e3-0643-4aac-bbfb-8035387a93b5)
