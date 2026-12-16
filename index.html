@@ -496,6 +496,229 @@
       white-space: nowrap;
     }
 
+    /* Custom Searchable 56-Paper Picker Trigger & Dark-Glass Directory Modal (Replaces Native OS <select> Wall) */
+    .reader-paper-picker-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.44rem;
+      max-width: min(460px, 52vw);
+      min-width: 0;
+      padding: 0.28rem 0.62rem;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 214, 196, 0.48);
+      background: linear-gradient(180deg, rgba(16, 36, 42, 0.96), rgba(8, 19, 23, 0.98));
+      color: #eef9f7;
+      font-family: var(--font-sans);
+      font-size: 0.77rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 4px 14px -6px rgba(0, 0, 0, 0.65);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .reader-paper-picker-trigger:hover {
+      border-color: #f4ae42;
+      background: rgba(20, 44, 50, 0.98);
+    }
+    .rpp-icon { flex-shrink: 0; font-size: 0.85rem; }
+    .rpp-label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+      flex: 1 1 auto;
+      text-align: left;
+    }
+    .rpp-pos {
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 700;
+      color: #f7be63;
+      background: rgba(244, 174, 66, 0.14);
+      border: 1px solid rgba(244, 174, 66, 0.34);
+      padding: 0.08rem 0.38rem;
+      border-radius: 999px;
+    }
+    .reader-doc-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+      flex-shrink: 0;
+    }
+    .reader-doc-stepper .reader-icon-btn {
+      padding: 0.26rem 0.46rem;
+      font-size: 0.72rem;
+    }
+    #ocqPaperPickerBackdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 360;
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: min(7vh, 54px) 1rem 1rem;
+      background: rgba(3, 9, 11, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    #ocqPaperPickerBackdrop.open { display: flex; }
+    #ocqPaperPickerDialog {
+      width: min(940px, 100%);
+      max-height: min(84dvh, 720px);
+      display: flex;
+      flex-direction: column;
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(15, 32, 37, 0.98) 0%, rgba(7, 16, 20, 0.99) 100%);
+      border: 1px solid rgba(56, 214, 196, 0.52);
+      box-shadow: 0 34px 86px rgba(0, 0, 0, 0.94), 0 0 44px -12px rgba(56, 214, 196, 0.30);
+    }
+    .ocq-pp-head {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid rgba(158, 183, 180, 0.18);
+      background: rgba(6, 15, 18, 0.75);
+    }
+    .ocq-pp-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      background: rgba(12, 26, 31, 0.95);
+      color: #eef9f7;
+      border: 1px solid rgba(56, 214, 196, 0.38);
+      border-radius: 9px;
+      padding: 0.48rem 0.78rem;
+      font-family: var(--font-sans);
+      font-size: 16px;
+    }
+    .ocq-pp-tabs {
+      display: flex;
+      align-items: center;
+      gap: 0.32rem;
+      padding: 0.5rem 1rem;
+      border-bottom: 1px solid rgba(158, 183, 180, 0.14);
+      background: rgba(9, 20, 24, 0.85);
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex-shrink: 0;
+    }
+    .ocq-pp-tabs::-webkit-scrollbar { display: none; }
+    .ocq-pp-tab {
+      flex-shrink: 0;
+      appearance: none;
+      border: 1px solid rgba(158, 183, 180, 0.22);
+      background: rgba(16, 33, 38, 0.88);
+      color: #a9c3c0;
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.26rem 0.62rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .ocq-pp-tab.active {
+      background: rgba(56, 214, 196, 0.18);
+      border-color: #38d6c4;
+      color: #6df2e2;
+    }
+    .ocq-pp-grid {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 0.75rem 1rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.52rem;
+      align-content: start;
+    }
+    @media (max-width: 720px) {
+      .reader-paper-picker-trigger { max-width: 100%; width: 100%; }
+      .ocq-pp-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    .ocq-pp-card {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 0.24rem;
+      padding: 0.6rem 0.75rem;
+      border-radius: 10px;
+      border: 1px solid rgba(158, 183, 180, 0.16);
+      background: rgba(15, 31, 36, 0.82);
+      color: #e6f6f3;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease, transform 0.14s ease;
+    }
+    .ocq-pp-card:hover, .ocq-pp-card.kbd-focus {
+      border-color: rgba(56, 214, 196, 0.58);
+      background: rgba(22, 45, 52, 0.96);
+      transform: translateY(-1px);
+    }
+    .ocq-pp-card.is-reading {
+      border-color: #38d6c4;
+      background: linear-gradient(135deg, rgba(56, 214, 196, 0.18) 0%, rgba(56, 152, 255, 0.10) 100%);
+      box-shadow: inset 3px 0 0 #38d6c4;
+    }
+    .ocq-pp-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.38rem;
+      width: 100%;
+    }
+    .ocq-pp-num {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 800;
+      color: #6df2e2;
+    }
+    .ocq-pp-badges {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.26rem;
+      flex-shrink: 0;
+    }
+    .ocq-pp-dom {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: #b7d2cf;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(158, 183, 180, 0.2);
+      padding: 0.06rem 0.36rem;
+      border-radius: 5px;
+    }
+    .ocq-pp-pg {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: #f7be63;
+      background: rgba(244, 174, 66, 0.12);
+      border: 1px solid rgba(244, 174, 66, 0.30);
+      padding: 0.06rem 0.36rem;
+      border-radius: 5px;
+    }
+    .ocq-pp-topic {
+      font-family: var(--font-sans);
+      font-size: 0.83rem;
+      font-weight: 700;
+      line-height: 1.34;
+      color: #f2fbf9;
+    }
+    .ocq-pp-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.46rem 1rem;
+      border-top: 1px solid rgba(158, 183, 180, 0.14);
+      background: rgba(6, 14, 17, 0.9);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: #93b0ad;
+    }
+
     .reader-panel {
       margin-top: 1.05rem;
       margin-bottom: 1.5rem;
@@ -4202,16 +4425,24 @@
           <!-- Slim Single-Row Quick-Jump Strip (Zero Multi-Row Wrapping, Static Position) -->
           <div class="reader-doc-tabs">
             <div class="reader-primary-picker">
-              <button id="reader-sidebar-toggle" type="button" class="reader-icon-btn reader-sidebar-toggle-btn active" onclick="if(window.toggleReaderLibrarySidebar)window.toggleReaderLibrarySidebar()" title="Toggle 56-paper library sidebar">◧ Hide 56-Paper List</button>
+              <button id="reader-sidebar-toggle" type="button" class="reader-icon-btn reader-sidebar-toggle-btn active" onclick="if(window.toggleReaderLibrarySidebar)window.toggleReaderLibrarySidebar()" title="Toggle 56-paper library sidebar">◧ Sidebar</button>
+              <button id="readerPaperPickerBtn" type="button" class="reader-paper-picker-trigger" onclick="if(window.openOcqPaperPicker)window.openOcqPaperPicker()" aria-haspopup="dialog" title="Open searchable 56-paper directory">
+                <span class="rpp-icon">📚</span>
+                <span id="readerPaperPickerLabel" class="rpp-label">Paper LI · v6.5 — IBM Heron r2 Tessellated Oracle Sketching</span>
+                <span id="readerPaperPickerPos" class="rpp-pos">1 / 56 ▾</span>
+              </button>
+              <div class="reader-doc-stepper" role="group" aria-label="Step between publications">
+                <button id="reader-prev-doc" type="button" class="reader-icon-btn" onclick="if(window.stepReaderDoc)window.stepReaderDoc(-1)" title="Previous publication (newer)">◀</button>
+                <button id="reader-next-doc" type="button" class="reader-icon-btn" onclick="if(window.stepReaderDoc)window.stepReaderDoc(1)" title="Next publication (older)">▶</button>
+              </div>
               <label for="reader-doc-select" class="sr-only">Select publication to read</label>
-              <select id="reader-doc-select" class="reader-doc-select" aria-label="Select publication to read"></select>
+              <select id="reader-doc-select" class="reader-doc-select sr-only" aria-label="Select publication to read"></select>
               <div class="reader-quick-pins" role="group" aria-label="Featured quick-switch documents">
-                <button type="button" class="reader-pin-btn active" data-pin-doc="v6_5_ibm_heron_tessa_qos_205pdb_companion">⚛ Paper LI (v6.5 · NEW)</button>
-                <button type="button" class="reader-pin-btn" data-pin-doc="v6_4_six_platform_convergent_200pdb_companion">⚛ Paper L (v6.4)</button>
-                <button type="button" class="reader-pin-btn" data-pin-doc="v6_3_intractable_56q_72q_wetlab_companion">⚛ Paper XLIX (v6.3)</button>
-                <button type="button" class="reader-pin-btn" data-pin-doc="clinical_quantum_advantage_exec_summary_1p">📋 1p Exec Summary</button>
-                <button type="button" class="reader-pin-btn" data-pin-doc="nine_pillars_grant_dossier">📄 2p Grant Dossier</button>
-                <button type="button" class="reader-pin-btn" data-pin-doc="opencareq">📘 Paper I (21 pp.)</button>
+                <button type="button" class="reader-pin-btn active" data-pin-doc="v6_5_ibm_heron_tessa_qos_205pdb_companion">⚛ Paper LI</button>
+                <button type="button" class="reader-pin-btn" data-pin-doc="v6_4_six_platform_convergent_200pdb_companion">⚛ Paper L</button>
+                <button type="button" class="reader-pin-btn" data-pin-doc="clinical_quantum_advantage_exec_summary_1p">📋 1p Exec</button>
+                <button type="button" class="reader-pin-btn" data-pin-doc="nine_pillars_grant_dossier">📄 2p Grant</button>
+                <button type="button" class="reader-pin-btn" data-pin-doc="opencareq">📘 Paper I</button>
               </div>
             </div>
             <div class="reader-controls-group">
@@ -4226,14 +4457,18 @@
             <aside class="reader-library-sidebar" id="readerLibrarySidebar" aria-label="All 56 OpenCareQ Manuscripts and Briefings">
               <div class="reader-sidebar-head">
                 <label for="readerSidebarSearch" class="sr-only">Filter all 56 papers in sidebar</label>
-                <input type="search" id="readerSidebarSearch" class="reader-sidebar-search" placeholder="Search 56 papers (e.g. LI, Heron, Tessa, Cubane, Exec…)" autocomplete="off" oninput="if(window.filterReaderSidebar)window.filterReaderSidebar()" />
-                <div class="reader-era-bar" role="group" aria-label="Filter publications by era">
+                <input type="search" id="readerSidebarSearch" class="reader-sidebar-search" placeholder="Filter by topic (e.g. Heart, Oncology, Heron, LI…)" autocomplete="off" oninput="if(window.filterReaderSidebar)window.filterReaderSidebar()" />
+                <div class="reader-era-bar" role="group" aria-label="Filter publications by domain or series">
                   <button type="button" class="reader-era-chip active" data-reader-era="all" onclick="if(window.setReaderEra)window.setReaderEra('all', this)">All (56)</button>
-                  <button type="button" class="reader-era-chip" data-reader-era="briefs" onclick="if(window.setReaderEra)window.setReaderEra('briefs', this)">★ Briefs (5)</button>
-                  <button type="button" class="reader-era-chip" data-reader-era="v6" onclick="if(window.setReaderEra)window.setReaderEra('v6', this)">v6.x (6)</button>
-                  <button type="button" class="reader-era-chip" data-reader-era="v5" onclick="if(window.setReaderEra)window.setReaderEra('v5', this)">v5.x (10)</button>
-                  <button type="button" class="reader-era-chip" data-reader-era="v4" onclick="if(window.setReaderEra)window.setReaderEra('v4', this)">v4.x (10)</button>
-                  <button type="button" class="reader-era-chip" data-reader-era="early" onclick="if(window.setReaderEra)window.setReaderEra('early', this)">I–XXV (25)</button>
+                  <button type="button" class="reader-era-chip" data-reader-era="briefs" onclick="if(window.setReaderEra)window.setReaderEra('briefs', this)">★ Briefs</button>
+                  <button type="button" class="reader-era-chip" data-reader-era="cqa" onclick="if(window.setReaderEra)window.setReaderEra('cqa', this)">⚛ Quantum CQA</button>
+                  <button type="button" class="reader-era-chip" data-reader-era="oncology" onclick="if(window.setReaderEra)window.setReaderEra('oncology', this)">🧬 Onco &amp; Cell</button>
+                  <button type="button" class="reader-era-chip" data-reader-era="organ" onclick="if(window.setReaderEra)window.setReaderEra('organ', this)">❤️ Organ &amp; Care</button>
+                  <button type="button" class="reader-era-chip" data-reader-era="pharmacy" onclick="if(window.setReaderEra)window.setReaderEra('pharmacy', this)">💊 PGx &amp; Trials</button>
+                  <button type="button" class="reader-era-chip" data-reader-era="v6" onclick="if(window.setReaderEra)window.setReaderEra('v6', this)">v6.x</button>
+                  <button type="button" class="reader-era-chip" data-reader-era="v5" onclick="if(window.setReaderEra)window.setReaderEra('v5', this)">v5.x</button>
+                  <button type="button" class="reader-era-chip" data-reader-era="v4" onclick="if(window.setReaderEra)window.setReaderEra('v4', this)">v4.x</button>
+                  <button type="button" class="reader-era-chip" data-reader-era="early" onclick="if(window.setReaderEra)window.setReaderEra('early', this)">I–XXV</button>
                 </div>
                 <div class="reader-sidebar-meta">
                   <span id="readerSidebarCount">56 / 56 publications</span>

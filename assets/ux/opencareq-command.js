@@ -387,9 +387,76 @@
   };
 
   /* ------------------------------------------------------------------------
-     4b. Split-Screen 56-Paper Library Sidebar, Era Filter & Abstract Clamps
+     4b. Curated Human-First 56-Paper Topic Catalog, Searchable Picker Modal,
+         Sequential Stepper & Split-Screen Sidebar
      ------------------------------------------------------------------------ */
+  const OCQ_PAPER_HUMAN_CATALOG = {
+    v6_5_ibm_heron_tessa_qos_205pdb_companion: { num: "⚛ Paper LI · v6.5", dom: "cqa", domLabel: "Quantum CQA", also: ["oncology", "start"], pg: "#74 · 10 pp.", topic: "IBM Heron r2 Tessellated Oracle Sketching & 512-Bit Single-Cell PBMC/PD-1 Shadows" },
+    v6_4_six_platform_convergent_200pdb_companion: { num: "⚛ Paper L · v6.4", dom: "cqa", domLabel: "Quantum CQA", also: [], pg: "#73 · 10 pp.", topic: "Six-Platform [4Fe-4S] Cubanes, U(1) Butterfly QE4 & Live .wasm Non-Local HDQI" },
+    v6_3_intractable_56q_72q_wetlab_companion: { num: "⚛ Paper XLIX · v6.3", dom: "cqa", domLabel: "Quantum CQA", also: [], pg: "#72 · 10 pp.", topic: "Intractable 56q/72q Dyshemoglobin SKQD-DMFT & Real 61.4/43 MHz Wet-Lab NMR" },
+    v6_2_hidden_cqa_otoc_skqd_dqi_companion: { num: "⚛ Paper XLVIII · v6.2", dom: "cqa", domLabel: "Quantum CQA", also: [], pg: "#71 · 10 pp.", topic: "Anti-Spoofing OTOC² Spin Echoes, Fe-Heme SKQD-DMFT & [15,5,7] Algebraic DQI" },
+    v6_1_platonic_reasoning_medgemma2_companion: { num: "🧠 Paper XLVII · v6.1", dom: "cqa", domLabel: "Quantum CQA", also: ["oncology"], pg: "#70 · 10 pp.", topic: "Zero-Pair Platonic Clinical-Quantum Alignment & MedGemma 2 Multimodal Reader" },
+    v6_0_oncology_medgemma2_dual_heron_companion: { num: "🧬 Paper XLVI · v6.0", dom: "oncology", domLabel: "Onco & Cell", also: ["cqa"], pg: "#69 · 10 pp.", topic: "Clinical Oncology Quantum Utility, CISD1 [2Fe-2S] Ferroptosis & MedGemma 2 MDT" },
+    v5_9_qtda_cellgemma_dual_heron_companion: { num: "🧬 Paper XLV · v5.9", dom: "oncology", domLabel: "Onco & Cell", also: ["cqa"], pg: "#68 · 10 pp.", topic: "Single-Cell CellGemma Perturbation × Dual-Heron 60q/100q SB-SUSY Hodge QTDA" },
+    v5_8_dyson_5127_dual_heron_utility_companion: { num: "🔬 Paper XLIV · v5.8", dom: "cqa", domLabel: "Quantum CQA", also: [], pg: "#67 · 10 pp.", topic: "Dyson 5,127 Anti-Spoofing Prototype Funnel & Dual-156q IBM Heron Hardware Utility" },
+    clinical_quantum_advantage_exec_summary_1p: { num: "📋 1p Exec Summary", dom: "briefs", domLabel: "Briefing", also: ["start", "cqa"], pg: "1 p.", topic: "Boardroom 1-Page Executive Summary: Clinical Quantum Advantage Without the Hype" },
+    v5_7_quad_pillar_ibm_heron_nexus_zx_qcm_companion: { num: "🎸 Paper XLIII · v5.7", dom: "cqa", domLabel: "Quantum CQA", also: [], pg: "#66 · 10 pp.", topic: "Quad-Pillar 156q IBM Heron QPU, 15-Backend Quantinuum Nexus & ZX/QCM Synthesis" },
+    v5_6_quantinuum_nexus_dqi_comb_qec_companion: { num: "🌌 Paper XLII · v5.6", dom: "cqa", domLabel: "Quantum CQA", also: [], pg: "#65 · 10 pp.", topic: "Quantinuum Nexus Decoded Quantum Interferometry, Non-Markovian Comb & [[8,3,2]] QEC" },
+    v5_5_endometriosis_20gb_robi_qib_companion: { num: "🌸 Paper XLI · v5.5", dom: "organ", domLabel: "Organ & Care", also: ["cqa"], pg: "#64 · 10 pp.", topic: "Endometriosis 20 GB Multi-Omic Atlas, QUOPS Open Dynamics & 4D Pelvic Rescue" },
+    v5_4_sesquicentennial_150pdb_yobi_qib_companion: { num: "🫁 Paper XL · v5.4", dom: "organ", domLabel: "Organ & Care", also: [], pg: "#63 · 10 pp.", topic: "Maternal, Respiratory & Sensory Lifecourse via GQSP & Shadow-Lindblad Dynamics" },
+    v5_3_cellgemma_zebi_qib_4d_oncology_companion: { num: "🧬 Paper XXXIX · v5.3", dom: "oncology", domLabel: "Onco & Cell", also: [], pg: "#62 · 10 pp.", topic: "CellGemma 4D Oncology Antigen Priming, qDRIFT & Randomized Phase Estimation" },
+    v5_2_exa_qib_superradiance_quantum_memory_companion: { num: "🧠 Paper XXXVIII · v5.2", dom: "organ", domLabel: "Organ & Care", also: [], pg: "#61 · 10 pp.", topic: "Tryptophan Superradiance, Multiple Sclerosis Myelin & Bell Quantum Memory" },
+    v5_1_feynman_4d_spacetime_world_model_companion: { num: "🌌 Paper XXXVII · v5.1", dom: "organ", domLabel: "Organ & Care", also: ["oncology"], pg: "#60 · 10 pp.", topic: "4D Spacetime World Model, Proton Bragg Radiotherapy & Acute Stroke Light-Cone" },
+    v5_0_fifth_gen_non_abelian_tera_qib_nhs_summit_companion: { num: "🏆 Paper XXXVI · v5.0", dom: "cqa", domLabel: "Quantum CQA", also: ["organ"], pg: "#59 · 10 pp.", topic: "Non-Abelian D(D4) Transversal FTQC for Haematology, Critical Care ICU & Dermatology" },
+    v4_9_single_shot_qldpc_scars_qtur_nhs_rescue_companion: { num: "⚡ Paper XXXV · v4.9", dom: "organ", domLabel: "Organ & Care", also: ["cqa"], pg: "#58 · 10 pp.", topic: "Single-Shot qLDPC, Quantum Scars & First 1,000 Days Perinatal, Neuro & TB Rescue" },
+    v4_8_recovery_magic_cultivation_planetary_companion: { num: "⚡ Paper XXXIV · v4.8", dom: "cqa", domLabel: "Quantum CQA", also: [], pg: "#57 · 10 pp.", topic: "Magic-State Cultivation, Bivariate-Bicycle qLDPC & Planetary Precision Health" },
+    v4_7_holobiont_qldpc_genomic_organ_convergence_companion: { num: "🌊 Paper XXXIII · v4.7", dom: "oncology", domLabel: "Onco & Cell", also: ["pharmacy"], pg: "#56 · 10 pp.", topic: "Microbiome Holobiont, Pharmacogenomics & Multi-Organ Quantum Convergence" },
+    v4_6_continuum_cancer_leder_limb_companion: { num: "🎗 Paper XXXII · v4.6", dom: "oncology", domLabel: "Onco & Cell", also: [], pg: "#55 · 10 pp.", topic: "NHS Cancer Continuum, LeDeR Learning-Disability Equity & Vascular Limb Salvage" },
+    v4_5_quettibyte_cvd_child_prehab_companion: { num: "❤️ Paper XXXI · v4.5", dom: "organ", domLabel: "Organ & Care", also: [], pg: "#54 · 10 pp.", topic: "Cardiovascular Prevention, Paediatric Child Health & Surgical Prehabilitation" },
+    v4_4_centennial_mental_copd_bbv_b12_companion: { num: "🧠 Paper XXX · v4.4", dom: "organ", domLabel: "Organ & Care", also: [], pg: "#53 · 10 pp.", topic: "Severe Mental Illness, Eosinophilic COPD, Opt-Out ED BBV & Vitamin B12 Equity" },
+    v4_3_kidney_pain_limb_sight_companion: { num: "🫘 Paper XXIX · v4.3", dom: "organ", domLabel: "Organ & Care", also: [], pg: "#52 · 10 pp.", topic: "CKD Nephroprotection, Chronic Pain Deprescribing, Falls & Diabetic Sight Guard" },
+    v4_2_stroke_liver_cognitive_companion: { num: "🧠 Paper XXVIII · v4.2", dom: "organ", domLabel: "Organ & Care", also: ["pharmacy"], pg: "#51 · 10 pp.", topic: "CYP2C19 Stroke Equity, Silent MASLD/MASH Liver Triage & SNAP Paracetamol Shield" },
+    v4_1_heart_failure_continuum_companion: { num: "❤️ Paper XXVII · v4.1", dom: "organ", domLabel: "Organ & Care", also: [], pg: "#50 · 10 pp.", topic: "Heart Failure Continuum, Carleman Fluid QLBM, Valve Shear & Cardiac H-Ferritin" },
+    v4_0_sepsis_autoimmune_anticoagulation_companion: { num: "🚨 Paper XXVI · v4.0", dom: "pharmacy", domLabel: "PGx & Trials", also: [], pg: "10 pp.", topic: "Sepsis/Meningitis Triage, Never-Event Weekly Methotrexate & Warfarin Safety" },
+    v3_9_pharmacy_parkinsons_prostate_companion: { num: "💊 Paper XXV · v3.9", dom: "pharmacy", domLabel: "PGx & Trials", also: ["oncology"], pg: "10 pp.", topic: "7/7 NHS Pharmacy First, On-Time Parkinson's QM/MM & CYP17A1 Prostate Oncology" },
+    v3_8_uti_sight_epilepsy_companion: { num: "⚡ Paper XXIV · v3.8", dom: "pharmacy", domLabel: "PGx & Trials", also: ["organ"], pg: "10 pp.", topic: "Pharmacy First UTI Cure, Macular AMD Sight-Loss Shield & Landauer NEGF Epilepsy" },
+    v3_7_thyroid_gout_gastro_companion: { num: "🧬 Paper XXIII · v3.7", dom: "organ", domLabel: "Organ & Care", also: [], pg: "10 pp.", topic: "Löwdin Thyroid Deiodinase, Schrieffer-Wolff Gout & H. pylori Gastric Prevention" },
+    v3_6_dental_sleep_migraine_companion: { num: "🦷 Paper XXII · v3.6", dom: "organ", domLabel: "Organ & Care", also: [], pg: "10 pp.", topic: "Dental Caries 38% SDF, Floquet Sleep/Glymphatics & Pulay CGRP Migraine Care" },
+    v3_5_addiction_overdose_companion: { num: "🛡 Paper XXI · v3.5", dom: "pharmacy", domLabel: "PGx & Trials", also: [], pg: "10 pp.", topic: "Smoking Cessation CP-MP2, Thiamine Wernicke Gate & Nitazene Naloxone Shield" },
+    v3_4_womens_lifecourse_companion: { num: "🌸 Paper XX · v3.4", dom: "organ", domLabel: "Organ & Care", also: [], pg: "10 pp.", topic: "Women's Lifecourse Health, [4Fe-4S] Iron Regulation & Transdermal HRT Safety" },
+    v3_3_immunoprevention_companion: { num: "💉 Paper XIX · v3.3", dom: "pharmacy", domLabel: "PGx & Trials", also: [], pg: "10 pp.", topic: "RSV & HPV Immunoprevention, Vaccine Cold-Chain & mRNA Innate Sensing" },
+    v3_2_msk_bone_companion: { num: "🦴 Paper XVIII · v3.2", dom: "organ", domLabel: "Organ & Care", also: [], pg: "10 pp.", topic: "Musculoskeletal Fracture Liaison, Fitzpatrick Vitamin D Equity & 31P Bone UTE" },
+    v3_1_water_nutrition_companion: { num: "💧 Paper XVII · v3.1", dom: "pharmacy", domLabel: "PGx & Trials", also: [], pg: "10 pp.", topic: "Relativistic Lead/PFAS Water Toxicology & Mandatory Flour Folate Nutrition PCET" },
+    v3_0_exposome_companion: { num: "🌬 Paper XVI · v3.0", dom: "organ", domLabel: "Organ & Care", also: [], pg: "10 pp.", topic: "PM2.5 Radical-Pair Spin Exposome, NHS Night-Shift Chronobiology & Mid-IR Q-Breath" },
+    v2_9_lifecourse_companion: { num: "🧬 Paper XV · v2.9", dom: "pharmacy", domLabel: "PGx & Trials", also: [], pg: "10 pp.", topic: "Multi-Decade Lifecourse World Model, Zero-PID UK HIPS & Clinker-UK SNOMED Linking" },
+    v2_8_rigorous_qtda_companion: { num: "🌐 Paper XIV · v2.8", dom: "cqa", domLabel: "Quantum CQA", also: [], pg: "10 pp.", topic: "Rigorous Persistent Schur-Laplacian QTDA, Chebyshev QSVT & Multimorbidity MLTC" },
+    v2_7_nine_pillar_companion: { num: "🏛 Paper XIII · v2.7", dom: "cqa", domLabel: "Quantum CQA", also: [], pg: "10 pp.", topic: "Nine-Pillar Comb-PQK, CD-WS-QAOA, 7-Region NHS SDE DQML & Post-Quantum ML-DSA-65" },
+    nine_pillars_grant_dossier: { num: "📄 2p Grant Dossier", dom: "briefs", domLabel: "Briefing", also: ["start"], pg: "2 pp.", topic: "Standalone 2-Page Nine-Pillar UK Grant, Fellowship & Commissioning Dossier" },
+    v2_6_qtda_workforce_companion: { num: "🌐 Paper XII · v2.6", dom: "organ", domLabel: "Organ & Care", also: [], pg: "10 pp.", topic: "Topological Asthma-OCS-Diabetes Loop Contraction & NHS Link-Worker Retention" },
+    v2_5_photobiology_qoct_companion: { num: "☀ Paper XI · v2.5", dom: "organ", domLabel: "Organ & Care", also: [], pg: "11 pp.", topic: "Neonatal Bilirubin Skin-Tone Phototherapy Equity, Daylight PDT & 10 nW HOM Q-OCT" },
+    v2_4_relativistic_sabre_companion: { num: "⚛ Paper X · v2.4", dom: "oncology", domLabel: "Onco & Cell", also: [], pg: "10 pp.", topic: "Relativistic Cisplatin Otoprotection (+6h STS) & Zero-Dose SABRE Hyperpolarized MRI" },
+    v2_3_tunnelling_nv_companion: { num: "💎 Paper IX · v2.3", dom: "pharmacy", domLabel: "PGx & Trials", also: [], pg: "10 pp.", topic: "TYK2 Deuterium Tunnelling, Diamond NV⁻ Antiviral Sensing & Paxlovid-Tacrolimus Gate" },
+    v2_2_lifecourse_photonics_companion: { num: "🧬 Paper VIII · v2.2", dom: "oncology", domLabel: "Onco & Cell", also: ["pharmacy"], pg: "10 pp.", topic: "DPYD/CYP2D6/CYP2C19 Heme Spin Gaps, Sickle HbS Doming & HLA Neoantigen Grooves" },
+    v2_1_amr_opm_companion: { num: "🦠 Paper VII · v2.1", dom: "pharmacy", domLabel: "PGx & Trials", also: [], pg: "10 pp.", topic: "NDM-1 Superbug Taniborbactam Rescue & Wearable Room-Temp OPM Magnetocardiography" },
+    v2_molecules_companion: { num: "⚛ Paper VI · v2.0", dom: "pharmacy", domLabel: "PGx & Trials", also: [], pg: "10 pp.", topic: "Molecules to Neighbourhoods: Coupled PBPK Organ Depots & 42-ICB Prevention Atlas" },
+    cp1350_companion: { num: "🏛 Paper V · v1.9", dom: "pharmacy", domLabel: "PGx & Trials", also: [], pg: "13 pp.", topic: "NHS 10-Year Health Plan (CP 1350) Three Shifts & Full 5/5 Core20PLUS5 Alignment" },
+    nandatown_companion: { num: "⛵ Paper IV · v1.8.5", dom: "pharmacy", domLabel: "PGx & Trials", also: [], pg: "12 pp.", topic: "Agent-Free Stigmergic NandaTown Federation & 25,878× HAL Telemetry Compression" },
+    trial_protocol: { num: "🧪 Protocol III · v0.9", dom: "pharmacy", domLabel: "PGx & Trials", also: [], pg: "11 pp.", topic: "NHS Stepped-Wedge Cluster RCT Protocol, OpenSAFELY Target Trial & SAVI EVSI" },
+    moth_companion: { num: "🦋 Paper II · v0.8", dom: "cqa", domLabel: "Quantum CQA", also: [], pg: "12 pp.", topic: "Moth Quantum × Tessa König Weight-Bank & Haiqu AgenticOS Compilation Study" },
+    opencareq: { num: "📘 Paper I Monograph", dom: "pharmacy", domLabel: "Core Monograph", also: ["start"], pg: "21 pp.", topic: "Primary OpenCareQ Monograph: Healthcare Quantum DSL, FHIR Guards & 42-ICB DCEA" },
+    clinician_briefing: { num: "🩺 2p Clinician Guide", dom: "briefs", domLabel: "Briefing", also: ["start"], pg: "2 pp.", topic: "Plain-English NHS Clinician, Pharmacist & CSO Quick-Reference Handout" },
+    patient_ppi_leaflet: { num: "🤝 1p Patient PPI", dom: "briefs", domLabel: "Briefing", also: ["start"], pg: "1 p.", topic: "Accessible Patient & Public Involvement Summary (Reading Age 11–12)" },
+    lean_canvas_poster: { num: "🖼 1p A3 Lean Canvas", dom: "briefs", domLabel: "Briefing", also: [], pg: "1 p.", topic: "Landscape A3 9-Block NHS Public-Good Translational Lean Canvas Poster" }
+  };
+
   let activeReaderEra = "all";
+  let pickerBackdrop = null;
+  let pickerInput = null;
+  let pickerGrid = null;
+  let pickerCountEl = null;
+  let pickerActiveCat = "all";
+  let pickerFilteredKeys = [];
+  let pickerKbdIdx = 0;
 
   function classifyPaperEra(docKey) {
     const briefs = {
@@ -406,40 +473,253 @@
     return "early";
   }
 
-  function parseCleanPaperCardParts(rawText, docKey) {
-    const clean = (rawText || "").replace(/\s+/g, " ").trim();
-    const pagesMatch = clean.match(/\((\d+\s*pp?\.?)\)\s*$/i);
-    const pagesTag = pagesMatch ? pagesMatch[1] : "";
-    const receiptMatch = clean.match(/Receipt\s*#(\d+)/i);
-    const verMatch = clean.match(/:\s*(v\d+\.\d+(?:\.\d+)?)\b/i);
-
-    let head = clean;
-    let desc = "";
-    const colonIdx = clean.indexOf(":");
-    if (colonIdx !== -1) {
-      const left = clean.slice(0, colonIdx).trim();
-      const right = clean.slice(colonIdx + 1).replace(/\(\d+\s*pp?\.?\)\s*$/i, "").trim();
-      head = left.replace(/\s*\([^)]*\)\s*$/, "").trim();
-      if (verMatch && head.indexOf(verMatch[1]) === -1) {
-        head = head + " · " + verMatch[1];
-      }
-      desc = right
-        .replace(/^v\d+\.\d+(?:\.\d+)?\s*/i, "")
-        .replace(/^Toward\s+Clinical\s+Quantum\s+Advantage\s*[—–-]\s*/i, "")
-        .replace(/^Empirical\s+Clinical\s+Quantum\s+Advantage\s+/i, "")
-        .trim();
-    } else {
-      head = clean.replace(/\s*\(\d+\s*pp?\.?\)\s*$/i, "").trim();
-      if (docKey === "clinician_briefing") desc = "Plain-English NHS clinician & pharmacist quick-reference guide (2 pp.)";
-      else if (docKey === "patient_ppi_leaflet") desc = "Accessible patient & public involvement summary (reading age 11–12, 1 p.)";
-      else if (docKey === "lean_canvas_poster") desc = "Landscape A3 9-block NHS public-good translational Lean Canvas (1 p.)";
+  function matchesDomainOrEra(docKey, filterKey) {
+    if (!filterKey || filterKey === "all") return true;
+    const era = classifyPaperEra(docKey);
+    if (filterKey === "v6" || filterKey === "v5" || filterKey === "v4" || filterKey === "early" || filterKey === "briefs") {
+      return era === filterKey;
     }
+    const info = OCQ_PAPER_HUMAN_CATALOG[docKey];
+    if (!info) return false;
+    if (info.dom === filterKey) return true;
+    return Array.isArray(info.also) && info.also.indexOf(filterKey) !== -1;
+  }
 
-    const metaParts = [];
-    if (receiptMatch) metaParts.push("#" + receiptMatch[1]);
-    if (pagesTag) metaParts.push(pagesTag);
-    const meta = metaParts.join(" · ") || (classifyPaperEra(docKey) === "briefs" ? "Brief" : "PDF");
-    return { head: head, meta: meta, desc: desc || clean };
+  function getOrderedReaderKeys() {
+    const btns = document.querySelectorAll("#readerAllDocsDrawer .reader-doc-btn[data-reader-doc]");
+    const out = [];
+    btns.forEach(function (b) {
+      const k = b.getAttribute("data-reader-doc");
+      if (k) out.push(k);
+    });
+    return out;
+  }
+
+  function getCurrentActiveReaderKey() {
+    const actBtn = document.querySelector("#readerAllDocsDrawer .reader-doc-btn.active[data-reader-doc]");
+    if (actBtn) return actBtn.getAttribute("data-reader-doc") || "v6_5_ibm_heron_tessa_qos_205pdb_companion";
+    const sel = document.getElementById("reader-doc-select");
+    return (sel && sel.value) ? sel.value : "v6_5_ibm_heron_tessa_qos_205pdb_companion";
+  }
+
+  function syncPaperPickerTriggerBanner() {
+    const lblEl = document.getElementById("readerPaperPickerLabel");
+    const posEl = document.getElementById("readerPaperPickerPos");
+    if (!lblEl) return;
+    const keys = getOrderedReaderKeys();
+    const curKey = getCurrentActiveReaderKey();
+    const idx = Math.max(0, keys.indexOf(curKey));
+    const info = OCQ_PAPER_HUMAN_CATALOG[curKey];
+    if (info) {
+      lblEl.textContent = info.num + " — " + info.topic;
+    }
+    if (posEl && keys.length) {
+      posEl.textContent = (idx + 1) + " / " + keys.length + " ▾";
+    }
+    // Also clean up <select id="reader-doc-select"> options with concise topic-first labels
+    const sel = document.getElementById("reader-doc-select");
+    if (sel && sel.dataset.topicCleaned !== "1" && sel.options.length > 0) {
+      sel.dataset.topicCleaned = "1";
+      Array.from(sel.options).forEach(function (opt) {
+        const inf = OCQ_PAPER_HUMAN_CATALOG[opt.value];
+        if (inf) opt.textContent = inf.num + ": " + inf.topic + " (" + inf.pg + ")";
+      });
+    }
+  }
+
+  window.stepReaderDoc = function (delta) {
+    const keys = getOrderedReaderKeys();
+    if (!keys.length) return;
+    const cur = getCurrentActiveReaderKey();
+    let idx = keys.indexOf(cur);
+    if (idx < 0) idx = 0;
+    const nextKey = keys[(idx + (delta || 1) + keys.length) % keys.length];
+    const targetBtn = document.querySelector('#readerAllDocsDrawer .reader-doc-btn[data-reader-doc="' + nextKey + '"]');
+    if (targetBtn) {
+      targetBtn.click();
+    } else {
+      window.openPaperInReader(nextKey);
+    }
+  };
+
+  function ensurePaperPickerModalBuilt() {
+    if (pickerBackdrop) return;
+    pickerBackdrop = document.createElement("div");
+    pickerBackdrop.id = "ocqPaperPickerBackdrop";
+    pickerBackdrop.setAttribute("role", "dialog");
+    pickerBackdrop.setAttribute("aria-modal", "true");
+    pickerBackdrop.setAttribute("aria-label", "Select OpenCareQ Publication");
+    pickerBackdrop.innerHTML =
+      '<div id="ocqPaperPickerDialog">' +
+        '<div class="ocq-pp-head">' +
+          '<span style="font-size:1.05rem;">📚</span>' +
+          '<input id="ocqPickerSearchInput" type="search" class="ocq-pp-input" placeholder="Search 56 papers by clinical topic, quantum method, Roman numeral, or PDB (e.g. Heart Failure, Endometriosis, Oncology, Heron, LI)…" autocomplete="off" />' +
+          '<button type="button" id="ocqPickerCloseBtn" class="reader-icon-btn" style="min-height:36px;padding:0.3rem 0.65rem;">✕ Esc</button>' +
+        '</div>' +
+        '<div class="ocq-pp-tabs" role="tablist" aria-label="Filter papers by clinical or quantum topic">' +
+          '<button type="button" class="ocq-pp-tab active" data-pp-cat="all" data-pp-label="All Papers">All Papers</button>' +
+          '<button type="button" class="ocq-pp-tab" data-pp-cat="start" data-pp-label="★ Start & Briefs">★ Start &amp; Briefs</button>' +
+          '<button type="button" class="ocq-pp-tab" data-pp-cat="cqa" data-pp-label="⚛ Quantum & CQA">⚛ Quantum &amp; CQA</button>' +
+          '<button type="button" class="ocq-pp-tab" data-pp-cat="oncology" data-pp-label="🧬 Oncology & Cell">🧬 Oncology &amp; Cell</button>' +
+          '<button type="button" class="ocq-pp-tab" data-pp-cat="organ" data-pp-label="❤️ Organ, Neuro & Women">❤️ Organ, Neuro &amp; Women</button>' +
+          '<button type="button" class="ocq-pp-tab" data-pp-cat="pharmacy" data-pp-label="💊 PGx, Safety & Trials">💊 PGx, Safety &amp; Trials</button>' +
+        '</div>' +
+        '<div id="ocqPickerGrid" class="ocq-pp-grid"></div>' +
+        '<div class="ocq-pp-foot">' +
+          '<span id="ocqPickerCountLabel">56 / 56 publications</span>' +
+          '<span>↑↓ Navigate · Enter to Read · Esc to Close</span>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(pickerBackdrop);
+
+    pickerInput = document.getElementById("ocqPickerSearchInput");
+    pickerGrid = document.getElementById("ocqPickerGrid");
+    pickerCountEl = document.getElementById("ocqPickerCountLabel");
+
+    document.getElementById("ocqPickerCloseBtn").addEventListener("click", closeOcqPaperPicker);
+    pickerBackdrop.addEventListener("click", function (e) {
+      if (e.target === pickerBackdrop) closeOcqPaperPicker();
+    });
+    const allKeysForCounts = getOrderedReaderKeys();
+    pickerBackdrop.querySelectorAll(".ocq-pp-tab").forEach(function (tab) {
+      const cat = tab.getAttribute("data-pp-cat") || "all";
+      const baseLbl = tab.getAttribute("data-pp-label") || tab.textContent;
+      const cnt = allKeysForCounts.filter(function (k) { return matchesDomainOrEra(k, cat); }).length;
+      tab.textContent = baseLbl + " (" + cnt + ")";
+      tab.addEventListener("click", function () {
+        pickerActiveCat = tab.getAttribute("data-pp-cat") || "all";
+        pickerBackdrop.querySelectorAll(".ocq-pp-tab").forEach(function (t) {
+          t.classList.toggle("active", t === tab);
+        });
+        pickerKbdIdx = 0;
+        renderOcqPaperPickerGrid();
+      });
+    });
+    pickerInput.addEventListener("input", function () {
+      pickerKbdIdx = 0;
+      renderOcqPaperPickerGrid();
+    });
+    pickerInput.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeOcqPaperPicker();
+      } else if (e.key === "ArrowDown") {
+        e.preventDefault();
+        if (pickerFilteredKeys.length) {
+          pickerKbdIdx = (pickerKbdIdx + 1) % pickerFilteredKeys.length;
+          highlightPickerKbdCard();
+        }
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        if (pickerFilteredKeys.length) {
+          pickerKbdIdx = (pickerKbdIdx - 1 + pickerFilteredKeys.length) % pickerFilteredKeys.length;
+          highlightPickerKbdCard();
+        }
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        if (pickerFilteredKeys[pickerKbdIdx]) {
+          selectPaperFromPicker(pickerFilteredKeys[pickerKbdIdx]);
+        }
+      }
+    });
+  }
+
+  function highlightPickerKbdCard() {
+    if (!pickerGrid) return;
+    const cards = pickerGrid.querySelectorAll(".ocq-pp-card");
+    cards.forEach(function (c, i) {
+      c.classList.toggle("kbd-focus", i === pickerKbdIdx);
+      if (i === pickerKbdIdx) c.scrollIntoView({ block: "nearest" });
+    });
+  }
+
+  function selectPaperFromPicker(docKey) {
+    closeOcqPaperPicker();
+    const targetBtn = document.querySelector('#readerAllDocsDrawer .reader-doc-btn[data-reader-doc="' + docKey + '"]');
+    if (targetBtn) {
+      targetBtn.click();
+    } else {
+      window.openPaperInReader(docKey);
+    }
+  }
+
+  function renderOcqPaperPickerGrid() {
+    if (!pickerGrid) return;
+    const q = pickerInput ? pickerInput.value.toLowerCase().trim() : "";
+    const tokens = q ? q.split(/\s+/) : [];
+    const curActive = getCurrentActiveReaderKey();
+    const keys = getOrderedReaderKeys();
+    pickerFilteredKeys = [];
+    pickerGrid.innerHTML = "";
+
+    keys.forEach(function (docKey, idx) {
+      const info = OCQ_PAPER_HUMAN_CATALOG[docKey];
+      const sideBtn = document.querySelector('#readerAllDocsDrawer .reader-doc-btn[data-reader-doc="' + docKey + '"]');
+      const fullRaw = sideBtn ? (sideBtn.dataset.docSearch || "") : "";
+      const hay = ((info ? (info.num + " " + info.topic + " " + info.domLabel + " " + info.pg) : "") + " " + fullRaw + " " + docKey).toLowerCase();
+
+      const catOk = matchesDomainOrEra(docKey, pickerActiveCat);
+      const qOk = tokens.every(function (t) { return hay.indexOf(t) !== -1; });
+      if (!catOk || !qOk) return;
+
+      pickerFilteredKeys.push(docKey);
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "ocq-pp-card" + (docKey === curActive ? " is-reading" : "");
+      card.innerHTML =
+        '<span class="ocq-pp-top">' +
+          '<span class="ocq-pp-num"></span>' +
+          '<span class="ocq-pp-badges">' +
+            '<span class="ocq-pp-dom"></span>' +
+            '<span class="ocq-pp-pg"></span>' +
+          '</span>' +
+        '</span>' +
+        '<span class="ocq-pp-topic"></span>';
+      card.querySelector(".ocq-pp-num").textContent = (info ? info.num : docKey) + (docKey === curActive ? " · READING" : "");
+      card.querySelector(".ocq-pp-dom").textContent = info ? info.domLabel : "Paper";
+      card.querySelector(".ocq-pp-pg").textContent = info ? info.pg : ("#" + (idx + 1));
+      card.querySelector(".ocq-pp-topic").textContent = info ? info.topic : docKey;
+      card.addEventListener("click", function () {
+        selectPaperFromPicker(docKey);
+      });
+      pickerGrid.appendChild(card);
+    });
+
+    if (pickerCountEl) {
+      pickerCountEl.textContent = pickerFilteredKeys.length + " / " + keys.length + " publications";
+    }
+    highlightPickerKbdCard();
+  }
+
+  window.openOcqPaperPicker = function () {
+    ensurePaperPickerModalBuilt();
+    pickerBackdrop.classList.add("open");
+    if (pickerInput) pickerInput.value = "";
+    const curKey = getCurrentActiveReaderKey();
+    renderOcqPaperPickerGrid();
+    const curIdx = pickerFilteredKeys.indexOf(curKey);
+    pickerKbdIdx = curIdx >= 0 ? curIdx : 0;
+    highlightPickerKbdCard();
+    setTimeout(function () {
+      if (pickerInput) pickerInput.focus();
+    }, 30);
+  };
+
+  function closeOcqPaperPicker() {
+    if (pickerBackdrop) pickerBackdrop.classList.remove("open");
+  }
+
+  function parseCleanPaperCardParts(rawText, docKey) {
+    const curated = OCQ_PAPER_HUMAN_CATALOG[docKey];
+    if (curated) {
+      return {
+        head: curated.num,
+        meta: curated.pg,
+        desc: curated.topic
+      };
+    }
+    const clean = (rawText || "").replace(/\s+/g, " ").trim();
+    return { head: clean.slice(0, 32), meta: "PDF", desc: clean };
   }
 
   function hydratePaperLibrarySidebar() {
@@ -462,6 +742,11 @@
           drawer.open = true;
         }
       });
+      const activeTitleEl = document.getElementById("reader-active-title");
+      if (activeTitleEl && window.MutationObserver) {
+        const mo = new MutationObserver(syncPaperPickerTriggerBanner);
+        mo.observe(activeTitleEl, { childList: true, characterData: true, subtree: true });
+      }
     }
     const btns = drawer.querySelectorAll(".reader-doc-btn[data-reader-doc]");
     btns.forEach(function (btn) {
@@ -469,10 +754,11 @@
       const docKey = btn.getAttribute("data-reader-doc") || "";
       const raw = (btn.textContent || "").trim();
       const parts = parseCleanPaperCardParts(raw, docKey);
+      const curated = OCQ_PAPER_HUMAN_CATALOG[docKey];
       btn.dataset.hydratedCard = "1";
       btn.dataset.docEra = classifyPaperEra(docKey);
-      btn.dataset.docSearch = (raw + " " + docKey).toLowerCase();
-      btn.title = raw;
+      btn.dataset.docSearch = (raw + " " + parts.head + " " + parts.desc + " " + (curated ? curated.domLabel : "") + " " + docKey).toLowerCase();
+      btn.title = parts.head + " — " + parts.desc + " (" + parts.meta + ")";
       btn.innerHTML =
         '<span class="rdoc-top">' +
           '<span class="rdoc-badge"></span>' +
@@ -486,6 +772,7 @@
       if (mEl) mEl.textContent = parts.meta;
       if (dEl) dEl.textContent = parts.desc;
     });
+    syncPaperPickerTriggerBanner();
   }
 
   window.filterReaderSidebar = function () {
@@ -497,9 +784,9 @@
     const btns = drawer.querySelectorAll(".reader-doc-btn[data-reader-doc]");
     let shown = 0;
     btns.forEach(function (btn) {
-      const era = btn.dataset.docEra || "early";
+      const docKey = btn.getAttribute("data-reader-doc") || "";
       const hay = btn.dataset.docSearch || (btn.textContent || "").toLowerCase();
-      const eraOk = activeReaderEra === "all" || era === activeReaderEra;
+      const eraOk = matchesDomainOrEra(docKey, activeReaderEra);
       const qOk = tokens.every(function (t) { return hay.indexOf(t) !== -1; });
       const vis = eraOk && qOk;
       btn.classList.toggle("reader-doc-hidden", !vis);
@@ -529,7 +816,7 @@
     const collapsed = panel.classList.toggle("sidebar-collapsed");
     if (btn) {
       btn.classList.toggle("active", !collapsed);
-      btn.textContent = collapsed ? "◧ Show 56-Paper List" : "◧ Hide 56-Paper List";
+      btn.textContent = collapsed ? "◧ Show List" : "◧ Sidebar";
     }
     setTimeout(function () {
       window.dispatchEvent(new Event("resize"));

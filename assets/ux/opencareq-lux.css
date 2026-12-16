@@ -1566,11 +1566,15 @@ html, body {
   border-radius: 999px;
 }
 
-/* Hide redundant <select> on wide desktop while the 56-paper sidebar is open */
-@media (min-width: 980px) {
-  .reader-split-shell:not(.sidebar-collapsed) .reader-doc-select {
-    display: none;
-  }
+/* Hide redundant <select> on all viewports since #readerPaperPickerBtn replaces native OS select */
+.reader-split-shell .reader-doc-select {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
 }
 
 .reader-split-workspace {
