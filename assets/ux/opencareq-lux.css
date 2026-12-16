@@ -22,6 +22,12 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  scroll-padding-top: 72px;
+}
+
+#papers,
+#paper-preview-panel {
+  scroll-margin-top: 72px !important;
 }
 
 .kpi-val, .kpi-num, .nav-count-badge, .lux-stat, table td {
@@ -1478,4 +1484,453 @@ html, body {
   .ocq-mobile-search-btn span {
     display: none;
   }
+}
+
+/* ==========================================================================
+   Split-Screen 56-Paper Library & Distraction-Free Full-Height PDF Reader
+   Fixes the 10-Row Sticky Pill Wall Mail-Slot Bug on Laptop & Desktop Screens
+   ========================================================================== */
+.reader-panel.reader-split-shell {
+  margin-top: 0.65rem;
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid rgba(56, 214, 196, 0.38);
+  background: linear-gradient(180deg, rgba(13, 27, 31, 0.96) 0%, rgba(7, 15, 18, 0.99) 100%);
+  box-shadow: 0 24px 56px -18px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Never let multi-row sticky chrome cover the PDF canvas while scrolling the page */
+.reader-split-shell .reader-sticky-chrome {
+  position: static !important;
+  top: auto !important;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.reader-split-shell .reader-doc-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  padding: 0.42rem 0.72rem;
+  background: rgba(16, 33, 38, 0.95);
+  border-bottom: 1px solid rgba(158, 183, 180, 0.16);
+}
+
+.reader-split-shell .reader-doc-tabs > .reader-controls-group {
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+}
+
+.reader-split-shell .reader-primary-picker {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.42rem;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.reader-sidebar-toggle-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+  border-color: rgba(56, 214, 196, 0.42) !important;
+  color: #8bf0e3 !important;
+  background: rgba(56, 214, 196, 0.10) !important;
+}
+.reader-sidebar-toggle-btn.active {
+  background: rgba(56, 214, 196, 0.20) !important;
+  color: #ffffff !important;
+}
+
+.reader-split-shell .reader-quick-pins {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.32rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  min-width: 0;
+}
+.reader-split-shell .reader-quick-pins::-webkit-scrollbar {
+  display: none;
+}
+.reader-split-shell .reader-pin-btn {
+  flex-shrink: 0;
+  padding: 0.26rem 0.56rem;
+  font-size: 0.74rem;
+  border-radius: 999px;
+}
+
+/* Hide redundant <select> on wide desktop while the 56-paper sidebar is open */
+@media (min-width: 980px) {
+  .reader-split-shell:not(.sidebar-collapsed) .reader-doc-select {
+    display: none;
+  }
+}
+
+.reader-split-workspace {
+  display: grid;
+  grid-template-columns: 310px minmax(0, 1fr);
+  align-items: stretch;
+  min-width: 0;
+}
+
+.reader-split-shell.sidebar-collapsed .reader-split-workspace {
+  grid-template-columns: minmax(0, 1fr);
+}
+.reader-split-shell.sidebar-collapsed .reader-library-sidebar {
+  display: none;
+}
+.reader-split-shell.collapsed .reader-split-workspace {
+  display: none;
+}
+
+.reader-library-sidebar {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: clamp(560px, calc(100dvh - 150px), 840px);
+  border-right: 1px solid rgba(158, 183, 180, 0.16);
+  background: rgba(8, 18, 21, 0.94);
+}
+.reader-panel.tall .reader-library-sidebar {
+  height: 1196px;
+}
+.reader-panel.fullscreen .reader-split-workspace {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.reader-panel.fullscreen .reader-library-sidebar {
+  height: auto;
+  min-height: 0;
+}
+
+.reader-sidebar-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  padding: 0.62rem 0.68rem 0.52rem;
+  border-bottom: 1px solid rgba(158, 183, 180, 0.14);
+  background: rgba(12, 25, 29, 0.92);
+  flex-shrink: 0;
+}
+
+.reader-sidebar-search {
+  width: 100%;
+  background: rgba(6, 14, 17, 0.92);
+  color: #eef7f5;
+  border: 1px solid rgba(56, 214, 196, 0.34);
+  border-radius: 8px;
+  padding: 0.38rem 0.64rem;
+  font-family: var(--font-sans, sans-serif);
+  font-size: 0.78rem;
+}
+.reader-sidebar-search::placeholder {
+  color: rgba(158, 183, 180, 0.68);
+}
+
+.reader-era-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.24rem;
+}
+
+.reader-era-chip {
+  appearance: none;
+  border: 1px solid rgba(158, 183, 180, 0.20);
+  background: rgba(17, 34, 39, 0.82);
+  color: #9eb7b4;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.18rem 0.44rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.reader-era-chip:hover {
+  color: #eef7f5;
+  border-color: rgba(56, 214, 196, 0.48);
+}
+.reader-era-chip.active {
+  background: rgba(244, 174, 66, 0.16);
+  color: #f7be63;
+  border-color: rgba(244, 174, 66, 0.55);
+}
+
+.reader-sidebar-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.66rem;
+  color: rgba(158, 183, 180, 0.78);
+}
+#readerSidebarCount {
+  color: #5ce6d6;
+  font-weight: 700;
+}
+
+/* Override legacy floating popover drawer so all 56 papers render as a sleek vertical rail */
+.reader-library-sidebar details.reader-all-docs-drawer {
+  position: static !important;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+@media (min-width: 980px) {
+  .reader-library-sidebar details.reader-all-docs-drawer > summary.reader-mobile-drawer-summary {
+    display: none !important;
+  }
+  .reader-library-sidebar details.reader-all-docs-drawer > .reader-doc-pills {
+    display: flex !important;
+  }
+}
+
+.reader-library-sidebar details.reader-all-docs-drawer .reader-doc-pills {
+  position: static !important;
+  width: 100% !important;
+  max-height: none !important;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.48rem 0.52rem !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  display: flex;
+  flex-direction: column;
+  gap: 0.34rem !important;
+}
+
+.reader-library-sidebar .reader-doc-btn {
+  width: 100%;
+  display: flex !important;
+  flex-direction: column;
+  align-items: stretch !important;
+  gap: 0.18rem !important;
+  padding: 0.46rem 0.58rem !important;
+  border-radius: 9px !important;
+  border: 1px solid rgba(158, 183, 180, 0.14) !important;
+  background: rgba(14, 29, 34, 0.72) !important;
+  color: #dcebe8 !important;
+  text-align: left;
+  transition: background 0.14s ease, border-color 0.14s ease, transform 0.14s ease;
+}
+.reader-library-sidebar .reader-doc-btn:hover {
+  background: rgba(22, 45, 52, 0.92) !important;
+  border-color: rgba(56, 214, 196, 0.45) !important;
+}
+.reader-library-sidebar .reader-doc-btn.active {
+  background: linear-gradient(135deg, rgba(56, 214, 196, 0.20) 0%, rgba(56, 152, 255, 0.12) 100%) !important;
+  border-color: #38d6c4 !important;
+  color: #ffffff !important;
+  box-shadow: inset 3px 0 0 #38d6c4, 0 6px 18px -10px rgba(56, 214, 196, 0.45);
+}
+.reader-library-sidebar .reader-doc-btn.reader-doc-hidden {
+  display: none !important;
+}
+
+.rdoc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  width: 100%;
+}
+.rdoc-badge {
+  font-family: var(--font-sans, sans-serif);
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #eef9f7;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.reader-library-sidebar .reader-doc-btn.active .rdoc-badge {
+  color: #6df2e2;
+}
+.rdoc-meta {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.63rem;
+  font-weight: 700;
+  color: #f4ae42;
+  background: rgba(244, 174, 66, 0.12);
+  border: 1px solid rgba(244, 174, 66, 0.28);
+  padding: 0.06rem 0.34rem;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+.rdoc-desc {
+  font-family: var(--font-sans, sans-serif);
+  font-size: 0.71rem;
+  font-weight: 500;
+  line-height: 1.34;
+  color: rgba(186, 210, 207, 0.86);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  white-space: normal;
+}
+.reader-library-sidebar .reader-doc-btn.active .rdoc-desc {
+  color: #e9fbf8;
+}
+
+/* Right Pane: Slim 2-Row Stage Header + Full-Height PDF Viewport */
+.reader-stage-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: #070e10;
+}
+
+.reader-split-shell .reader-toolbar {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 0.36rem 0.68rem;
+  gap: 0.36rem 0.5rem;
+  background: rgba(13, 27, 31, 0.96);
+}
+.reader-split-shell .reader-toolbar::-webkit-scrollbar {
+  display: none;
+}
+.reader-split-shell .reader-toolbar .reader-controls-group {
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+  gap: 0.3rem;
+}
+.reader-split-shell .reader-toolbar .reader-icon-btn {
+  padding: 0.24rem 0.48rem;
+  font-size: 0.73rem;
+  white-space: nowrap;
+}
+
+.reader-split-shell .reader-active-title {
+  max-width: 146px;
+  font-size: 0.74rem;
+  padding: 0.18rem 0.46rem;
+}
+
+.reader-split-shell .reader-bookmarks {
+  padding: 0.32rem 0.68rem;
+}
+
+.reader-split-shell .reader-viewport {
+  height: clamp(504px, calc(100dvh - 196px), 784px);
+  padding: 0.9rem 0.75rem;
+}
+.reader-split-shell.tall .reader-viewport {
+  height: 1120px;
+}
+.reader-split-shell.fullscreen .reader-stage-pane {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.reader-split-shell.fullscreen .reader-viewport {
+  flex: 1 1 auto;
+  height: auto;
+}
+
+/* Tablet & Mobile (< 980px): Stack Cleanly With Collapsible 56-Paper Drawer + 16px iOS Input Floor */
+@media (max-width: 979px) {
+  .reader-sidebar-toggle-btn {
+    display: none !important;
+  }
+  .reader-split-shell .reader-doc-tabs {
+    flex-wrap: wrap;
+    padding: 0.48rem 0.6rem;
+  }
+  .reader-split-shell .reader-primary-picker {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  .reader-split-shell .reader-doc-select {
+    width: 100%;
+    max-width: 100%;
+    font-size: 16px !important;
+    min-height: 42px;
+  }
+  .reader-split-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .reader-library-sidebar {
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid rgba(158, 183, 180, 0.16);
+  }
+  .reader-sidebar-search {
+    font-size: 16px !important;
+    min-height: 42px;
+  }
+  .reader-mobile-drawer-summary {
+    margin: 0.42rem 0.68rem 0.52rem;
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-color: rgba(56, 214, 196, 0.40) !important;
+    color: #8bf0e3 !important;
+  }
+  .reader-library-sidebar details.reader-all-docs-drawer[open] .reader-doc-pills {
+    max-height: 300px !important;
+  }
+  .reader-split-shell .reader-viewport {
+    height: 540px;
+    padding: 0.65rem 0.38rem;
+  }
+}
+
+/* Scannable Below-Reader Catalog Cards (Eliminates 650px Prose Walls in Bento Grid) */
+#papersCatalogGrid:not(.compact-view) .paper-card .pill {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  white-space: normal;
+  line-height: 1.38;
+}
+#papersCatalogGrid:not(.compact-view) .paper-card h3 {
+  font-size: 1.04rem;
+  line-height: 1.35;
+  margin: 0.42rem 0 0.38rem;
+}
+#papersCatalogGrid:not(.compact-view) .paper-card:not(.abstract-expanded) p {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+#papersCatalogGrid:not(.compact-view) .paper-card:not(.abstract-expanded) .paper-meta-list {
+  display: none;
+}
+.paper-abstract-toggle {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: #5ce6d6;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.15rem 0;
+  margin-bottom: 0.35rem;
+  cursor: pointer;
+  text-align: left;
+}
+.paper-abstract-toggle:hover {
+  color: #f7be63;
+  text-decoration: underline;
+}
+#papersCatalogGrid.compact-view .paper-abstract-toggle {
+  display: none !important;
 }

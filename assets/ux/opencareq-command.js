@@ -375,6 +375,187 @@
     });
   };
 
+  window.showAllPapersCompact = function () {
+    const allFilterBtn = document.querySelector('[data-paper-filter="all"]');
+    if (allFilterBtn && typeof window.filterPaperCards === "function") {
+      window.filterPaperCards("all", allFilterBtn);
+    }
+    const compactBtn = document.querySelector('[data-paper-view="compact"]');
+    window.togglePaperCatalogView("compact", compactBtn);
+    const grid = document.getElementById("papersCatalogGrid");
+    if (grid) grid.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  /* ------------------------------------------------------------------------
+     4b. Split-Screen 56-Paper Library Sidebar, Era Filter & Abstract Clamps
+     ------------------------------------------------------------------------ */
+  let activeReaderEra = "all";
+
+  function classifyPaperEra(docKey) {
+    const briefs = {
+      clinical_quantum_advantage_exec_summary_1p: true,
+      nine_pillars_grant_dossier: true,
+      clinician_briefing: true,
+      patient_ppi_leaflet: true,
+      lean_canvas_poster: true
+    };
+    if (briefs[docKey]) return "briefs";
+    if (docKey.indexOf("v6_") === 0) return "v6";
+    if (docKey.indexOf("v5_") === 0) return "v5";
+    if (docKey.indexOf("v4_") === 0) return "v4";
+    return "early";
+  }
+
+  function parseCleanPaperCardParts(rawText, docKey) {
+    const clean = (rawText || "").replace(/\s+/g, " ").trim();
+    const pagesMatch = clean.match(/\((\d+\s*pp?\.?)\)\s*$/i);
+    const pagesTag = pagesMatch ? pagesMatch[1] : "";
+    const receiptMatch = clean.match(/Receipt\s*#(\d+)/i);
+    const verMatch = clean.match(/:\s*(v\d+\.\d+(?:\.\d+)?)\b/i);
+
+    let head = clean;
+    let desc = "";
+    const colonIdx = clean.indexOf(":");
+    if (colonIdx !== -1) {
+      const left = clean.slice(0, colonIdx).trim();
+      const right = clean.slice(colonIdx + 1).replace(/\(\d+\s*pp?\.?\)\s*$/i, "").trim();
+      head = left.replace(/\s*\([^)]*\)\s*$/, "").trim();
+      if (verMatch && head.indexOf(verMatch[1]) === -1) {
+        head = head + " · " + verMatch[1];
+      }
+      desc = right
+        .replace(/^v\d+\.\d+(?:\.\d+)?\s*/i, "")
+        .replace(/^Toward\s+Clinical\s+Quantum\s+Advantage\s*[—–-]\s*/i, "")
+        .replace(/^Empirical\s+Clinical\s+Quantum\s+Advantage\s+/i, "")
+        .trim();
+    } else {
+      head = clean.replace(/\s*\(\d+\s*pp?\.?\)\s*$/i, "").trim();
+      if (docKey === "clinician_briefing") desc = "Plain-English NHS clinician & pharmacist quick-reference guide (2 pp.)";
+      else if (docKey === "patient_ppi_leaflet") desc = "Accessible patient & public involvement summary (reading age 11–12, 1 p.)";
+      else if (docKey === "lean_canvas_poster") desc = "Landscape A3 9-block NHS public-good translational Lean Canvas (1 p.)";
+    }
+
+    const metaParts = [];
+    if (receiptMatch) metaParts.push("#" + receiptMatch[1]);
+    if (pagesTag) metaParts.push(pagesTag);
+    const meta = metaParts.join(" · ") || (classifyPaperEra(docKey) === "briefs" ? "Brief" : "PDF");
+    return { head: head, meta: meta, desc: desc || clean };
+  }
+
+  function hydratePaperLibrarySidebar() {
+    const drawer = document.getElementById("readerAllDocsDrawer");
+    if (!drawer) return;
+    if (window.innerWidth < 980) {
+      drawer.open = false;
+    } else {
+      drawer.open = true;
+    }
+    if (drawer.dataset.desktopLockWired !== "1") {
+      drawer.dataset.desktopLockWired = "1";
+      drawer.addEventListener("toggle", function () {
+        if (window.innerWidth >= 980 && !drawer.open) {
+          drawer.open = true;
+        }
+      });
+      window.addEventListener("resize", function () {
+        if (window.innerWidth >= 980 && !drawer.open) {
+          drawer.open = true;
+        }
+      });
+    }
+    const btns = drawer.querySelectorAll(".reader-doc-btn[data-reader-doc]");
+    btns.forEach(function (btn) {
+      if (btn.dataset.hydratedCard === "1") return;
+      const docKey = btn.getAttribute("data-reader-doc") || "";
+      const raw = (btn.textContent || "").trim();
+      const parts = parseCleanPaperCardParts(raw, docKey);
+      btn.dataset.hydratedCard = "1";
+      btn.dataset.docEra = classifyPaperEra(docKey);
+      btn.dataset.docSearch = (raw + " " + docKey).toLowerCase();
+      btn.title = raw;
+      btn.innerHTML =
+        '<span class="rdoc-top">' +
+          '<span class="rdoc-badge"></span>' +
+          '<span class="rdoc-meta"></span>' +
+        '</span>' +
+        '<span class="rdoc-desc"></span>';
+      const bEl = btn.querySelector(".rdoc-badge");
+      const mEl = btn.querySelector(".rdoc-meta");
+      const dEl = btn.querySelector(".rdoc-desc");
+      if (bEl) bEl.textContent = parts.head;
+      if (mEl) mEl.textContent = parts.meta;
+      if (dEl) dEl.textContent = parts.desc;
+    });
+  }
+
+  window.filterReaderSidebar = function () {
+    const drawer = document.getElementById("readerAllDocsDrawer");
+    if (!drawer) return;
+    const input = document.getElementById("readerSidebarSearch");
+    const q = input ? input.value.toLowerCase().trim() : "";
+    const tokens = q ? q.split(/\s+/) : [];
+    const btns = drawer.querySelectorAll(".reader-doc-btn[data-reader-doc]");
+    let shown = 0;
+    btns.forEach(function (btn) {
+      const era = btn.dataset.docEra || "early";
+      const hay = btn.dataset.docSearch || (btn.textContent || "").toLowerCase();
+      const eraOk = activeReaderEra === "all" || era === activeReaderEra;
+      const qOk = tokens.every(function (t) { return hay.indexOf(t) !== -1; });
+      const vis = eraOk && qOk;
+      btn.classList.toggle("reader-doc-hidden", !vis);
+      if (vis) shown += 1;
+    });
+    const countEl = document.getElementById("readerSidebarCount");
+    if (countEl) {
+      countEl.textContent = shown + " / " + btns.length + " publications";
+    }
+    if (q && window.innerWidth < 980) {
+      drawer.open = true;
+    }
+  };
+
+  window.setReaderEra = function (era, btnEl) {
+    activeReaderEra = era || "all";
+    document.querySelectorAll("[data-reader-era]").forEach(function (b) {
+      b.classList.toggle("active", b === btnEl || b.getAttribute("data-reader-era") === activeReaderEra);
+    });
+    window.filterReaderSidebar();
+  };
+
+  window.toggleReaderLibrarySidebar = function () {
+    const panel = document.getElementById("paper-preview-panel");
+    const btn = document.getElementById("reader-sidebar-toggle");
+    if (!panel) return;
+    const collapsed = panel.classList.toggle("sidebar-collapsed");
+    if (btn) {
+      btn.classList.toggle("active", !collapsed);
+      btn.textContent = collapsed ? "◧ Show 56-Paper List" : "◧ Hide 56-Paper List";
+    }
+    setTimeout(function () {
+      window.dispatchEvent(new Event("resize"));
+    }, 40);
+  };
+
+  function upgradePaperCardAbstractToggles() {
+    const grid = document.getElementById("papersCatalogGrid");
+    if (!grid) return;
+    grid.querySelectorAll(".paper-card").forEach(function (card) {
+      if (card.dataset.abstractWired === "1") return;
+      const p = card.querySelector("p");
+      if (!p || (p.textContent || "").trim().length < 220) return;
+      card.dataset.abstractWired = "1";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "paper-abstract-toggle";
+      btn.textContent = "▾ Show full abstract & provenance";
+      btn.addEventListener("click", function () {
+        const exp = card.classList.toggle("abstract-expanded");
+        btn.textContent = exp ? "▴ Collapse abstract" : "▾ Show full abstract & provenance";
+      });
+      p.insertAdjacentElement("afterend", btn);
+    });
+  }
+
   /* ------------------------------------------------------------------------
      5. Global Spotlight Command Palette Modal (Cmd+K / Ctrl+K / '/')
      ------------------------------------------------------------------------ */
@@ -836,6 +1017,8 @@
     upgradeUnwrappedTablesAndGrids();
     initHeroQuantumCanvas();
     hydrateMol3dButtons();
+    hydratePaperLibrarySidebar();
+    upgradePaperCardAbstractToggles();
     initMol3dMobileTouchGuard();
     bindVisualViewportHeight();
     const molInput = document.getElementById("mol3dSearchInput");
