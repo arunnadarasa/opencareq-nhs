@@ -1598,20 +1598,53 @@ html, body {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  height: clamp(560px, calc(100dvh - 150px), 840px);
+  min-height: 0;
+  height: clamp(548px, calc(100dvh - 156px), 828px);
+  max-height: clamp(548px, calc(100dvh - 156px), 828px);
+  overflow: hidden;
   border-right: 1px solid rgba(158, 183, 180, 0.16);
   background: rgba(8, 18, 21, 0.94);
 }
 .reader-panel.tall .reader-library-sidebar {
-  height: 1196px;
+  height: 1192px;
+  max-height: 1192px;
 }
 .reader-panel.fullscreen .reader-split-workspace {
-  flex: 1 1 auto;
+  flex: 1 1 0px;
   min-height: 0;
+  height: 100%;
 }
 .reader-panel.fullscreen .reader-library-sidebar {
-  height: auto;
+  height: 100%;
+  max-height: 100%;
   min-height: 0;
+}
+
+/* Dedicated plain-<div> scroll container decoupled from <details> UA Shadow-DOM */
+.reader-sidebar-scroll {
+  flex: 1 1 0px;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(56, 214, 196, 0.55) rgba(6, 14, 17, 0.92);
+}
+.reader-sidebar-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.reader-sidebar-scroll::-webkit-scrollbar-track {
+  background: rgba(6, 14, 17, 0.92);
+}
+.reader-sidebar-scroll::-webkit-scrollbar-thumb {
+  background: rgba(56, 214, 196, 0.48);
+  border-radius: 999px;
+  border: 1px solid rgba(6, 14, 17, 0.85);
+}
+.reader-sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 214, 196, 0.78);
 }
 
 .reader-sidebar-head {
@@ -1680,13 +1713,14 @@ html, body {
   font-weight: 700;
 }
 
-/* Override legacy floating popover drawer so all 56 papers render as a sleek vertical rail */
+/* Override legacy floating popover drawer so all 56 papers render inside #readerSidebarScroll */
 .reader-library-sidebar details.reader-all-docs-drawer {
   position: static !important;
-  flex: 1 1 auto;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
+  display: block !important;
+  flex: none !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
 }
 @media (min-width: 980px) {
   .reader-library-sidebar details.reader-all-docs-drawer > summary.reader-mobile-drawer-summary {
@@ -1700,11 +1734,11 @@ html, body {
 .reader-library-sidebar details.reader-all-docs-drawer .reader-doc-pills {
   position: static !important;
   width: 100% !important;
+  height: auto !important;
   max-height: none !important;
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
+  flex: none !important;
+  overflow: visible !important;
+  overscroll-behavior-y: auto !important;
   padding: 0.48rem 0.52rem !important;
   background: transparent !important;
   border: none !important;
@@ -1831,18 +1865,21 @@ html, body {
 }
 
 .reader-split-shell .reader-viewport {
-  height: clamp(504px, calc(100dvh - 196px), 784px);
+  height: clamp(476px, calc(100dvh - 228px), 756px);
   padding: 0.9rem 0.75rem;
+  overscroll-behavior-y: auto;
 }
 .reader-split-shell.tall .reader-viewport {
   height: 1120px;
 }
 .reader-split-shell.fullscreen .reader-stage-pane {
-  flex: 1 1 auto;
+  flex: 1 1 0px;
+  height: 100%;
   min-height: 0;
 }
 .reader-split-shell.fullscreen .reader-viewport {
-  flex: 1 1 auto;
+  flex: 1 1 0px;
+  min-height: 0;
   height: auto;
 }
 
@@ -1869,9 +1906,17 @@ html, body {
     grid-template-columns: minmax(0, 1fr);
   }
   .reader-library-sidebar {
-    height: auto;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
     border-right: none;
     border-bottom: 1px solid rgba(158, 183, 180, 0.16);
+  }
+  .reader-sidebar-scroll {
+    flex: none !important;
+    height: auto !important;
+    max-height: 320px !important;
+    overflow-y: auto !important;
   }
   .reader-sidebar-search {
     font-size: 16px !important;
@@ -1886,8 +1931,8 @@ html, body {
     border-color: rgba(56, 214, 196, 0.40) !important;
     color: #8bf0e3 !important;
   }
-  .reader-library-sidebar details.reader-all-docs-drawer[open] .reader-doc-pills {
-    max-height: 300px !important;
+  .reader-library-sidebar details.reader-all-docs-drawer:not([open]) .reader-doc-pills {
+    display: none !important;
   }
   .reader-split-shell .reader-viewport {
     height: 540px;

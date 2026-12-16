@@ -705,8 +705,39 @@
     }, 30);
   };
 
+  function ensureBodyScrollUnlocked() {
+    const fsPanel = document.getElementById("paper-preview-panel");
+    const lbModal = document.getElementById("img-lightbox");
+    if ((!fsPanel || !fsPanel.classList.contains("fullscreen")) && (!lbModal || !lbModal.classList.contains("open"))) {
+      if (document.body && document.body.style.overflow === "hidden") {
+        document.body.style.overflow = "";
+      }
+      if (document.documentElement && document.documentElement.style.overflow === "hidden") {
+        document.documentElement.style.overflow = "";
+      }
+    }
+  }
+  window.ensureBodyScrollUnlocked = ensureBodyScrollUnlocked;
+
+  window.jumpToPapersCatalog = function () {
+    ensureBodyScrollUnlocked();
+    const target = document.getElementById("papersCatalogFilterBar") || document.getElementById("papersCatalogGrid");
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  window.jumpToPdfReader = function () {
+    ensureBodyScrollUnlocked();
+    const panel = document.getElementById("paper-preview-panel");
+    if (panel) {
+      panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   function closeOcqPaperPicker() {
     if (pickerBackdrop) pickerBackdrop.classList.remove("open");
+    ensureBodyScrollUnlocked();
   }
 
   function parseCleanPaperCardParts(rawText, docKey) {
@@ -1252,6 +1283,7 @@
     if (cmdBackdrop) {
       cmdBackdrop.classList.remove("open");
     }
+    ensureBodyScrollUnlocked();
   };
 
   function bindGlobalSpotlightShortcuts() {

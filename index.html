@@ -1600,9 +1600,122 @@
       margin-top: 0.26rem;
     }
 
+    /* Zero-Cache-Lag Split-Screen 56-Paper Sidebar Scroll Architecture (Decoupled from <details> UA Shadow-DOM) */
+    .reader-panel.reader-split-shell {
+      overflow: hidden;
+    }
+    .reader-split-workspace {
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr);
+      align-items: stretch;
+      min-width: 0;
+    }
+    .reader-split-shell.sidebar-collapsed .reader-split-workspace {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .reader-split-shell.sidebar-collapsed .reader-library-sidebar {
+      display: none;
+    }
+    .reader-library-sidebar {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+      height: clamp(548px, calc(100dvh - 156px), 828px);
+      max-height: clamp(548px, calc(100dvh - 156px), 828px);
+      overflow: hidden;
+      border-right: 1px solid rgba(158, 183, 180, 0.16);
+      background: rgba(8, 18, 21, 0.94);
+    }
+    .reader-panel.tall .reader-library-sidebar {
+      height: 1192px;
+      max-height: 1192px;
+    }
+    .reader-panel.fullscreen .reader-split-workspace {
+      flex: 1 1 0px;
+      min-height: 0;
+      height: 100%;
+    }
+    .reader-panel.fullscreen .reader-library-sidebar {
+      height: 100%;
+      max-height: 100%;
+      min-height: 0;
+    }
+    .reader-sidebar-scroll {
+      flex: 1 1 0px;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior-y: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-gutter: stable;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(56, 214, 196, 0.55) rgba(6, 14, 17, 0.92);
+    }
+    .reader-sidebar-scroll::-webkit-scrollbar { width: 8px; }
+    .reader-sidebar-scroll::-webkit-scrollbar-track { background: rgba(6, 14, 17, 0.92); }
+    .reader-sidebar-scroll::-webkit-scrollbar-thumb {
+      background: rgba(56, 214, 196, 0.48);
+      border-radius: 999px;
+      border: 1px solid rgba(6, 14, 17, 0.85);
+    }
+    .reader-sidebar-scroll::-webkit-scrollbar-thumb:hover { background: rgba(56, 214, 196, 0.78); }
+    .reader-library-sidebar details.reader-all-docs-drawer {
+      position: static !important;
+      display: block !important;
+      flex: none !important;
+      height: auto !important;
+      min-height: 0 !important;
+      overflow: visible !important;
+    }
+    .reader-library-sidebar details.reader-all-docs-drawer .reader-doc-pills {
+      position: static !important;
+      width: 100% !important;
+      height: auto !important;
+      max-height: none !important;
+      flex: none !important;
+      overflow: visible !important;
+      overscroll-behavior-y: auto !important;
+      padding: 0.48rem 0.52rem !important;
+      background: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      display: flex;
+      flex-direction: column;
+      gap: 0.34rem !important;
+    }
+    @media (min-width: 980px) {
+      .reader-library-sidebar details.reader-all-docs-drawer > summary.reader-mobile-drawer-summary {
+        display: none !important;
+      }
+      .reader-library-sidebar details.reader-all-docs-drawer > .reader-doc-pills {
+        display: flex !important;
+      }
+    }
+    @media (max-width: 979px) {
+      .reader-split-workspace { grid-template-columns: minmax(0, 1fr); }
+      .reader-library-sidebar {
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        border-right: none;
+        border-bottom: 1px solid rgba(158, 183, 180, 0.16);
+      }
+      .reader-sidebar-scroll {
+        flex: none !important;
+        height: auto !important;
+        max-height: 320px !important;
+        overflow-y: auto !important;
+      }
+      .reader-library-sidebar details.reader-all-docs-drawer:not([open]) .reader-doc-pills {
+        display: none !important;
+      }
+    }
+
   </style>
-  <link rel="stylesheet" href="assets/ux/opencareq-lux.css" />
-  <script src="assets/ux/opencareq-command.js" defer></script>
+  <link rel="stylesheet" href="assets/ux/opencareq-lux.css?v=6.5.2" />
+  <script src="assets/ux/opencareq-command.js?v=6.5.2" defer></script>
 </head>
 <body>
 
@@ -4446,6 +4559,7 @@
               </div>
             </div>
             <div class="reader-controls-group">
+              <button id="reader-jump-cards-btn" type="button" class="reader-icon-btn" onclick="if(window.jumpToPapersCatalog)window.jumpToPapersCatalog()" title="Scroll down to 52 publication summary cards" style="border-color:rgba(56,214,196,0.42);color:var(--signal);">↓ Cards (52)</button>
               <button id="reader-tall-btn" type="button" class="reader-icon-btn" title="Toggle taller reading viewport">↕ Tall</button>
               <button id="reader-fullscreen-btn" type="button" class="reader-icon-btn" title="Expand preview panel to fullscreen">⛶ Fullscreen</button>
               <button id="reader-collapse-btn" type="button" class="reader-icon-btn" title="Collapse or show preview panel">▾ Hide</button>
@@ -4472,9 +4586,10 @@
                 </div>
                 <div class="reader-sidebar-meta">
                   <span id="readerSidebarCount">56 / 56 publications</span>
-                  <span>Select to read →</span>
+                  <span>Scroll / select →</span>
                 </div>
               </div>
+              <div class="reader-sidebar-scroll" id="readerSidebarScroll" role="region" aria-label="Scrollable list of all 56 publications">
               <details class="reader-all-docs-drawer" id="readerAllDocsDrawer" open>
                 <summary class="reader-icon-btn reader-mobile-drawer-summary">📚 Browse All 56 Papers &amp; Briefings ▾</summary>
                 <div class="reader-doc-pills" role="tablist" aria-label="Choose paper to read">
@@ -4536,6 +4651,7 @@
                     <button type="button" class="reader-doc-btn" data-reader-doc="lean_canvas_poster" id="tab-doc-poster">🖼 A3 Lean Canvas Poster</button>
                   </div>
                 </details>
+              </div>
             </aside>
 
             <!-- Right Pane: Unobstructed Full-Height PDF Stage -->
@@ -4584,7 +4700,7 @@
         </div>
 
         <!-- Categorized Publication Catalog Filter (Curated 6-Card Flagship Bento + Live Search + View Toggle) -->
-        <div class="ux-filter-bar" role="group" aria-label="Filter publication cards by category">
+        <div id="papersCatalogFilterBar" class="ux-filter-bar" role="group" aria-label="Filter publication cards by category" style="scroll-margin-top:76px;">
           <span class="ux-filter-lbl">Catalog Cards:</span>
           <button type="button" class="ux-filter-btn active" data-paper-filter="featured" onclick="filterPaperCards('featured', this)">★ Featured (6)</button>
           <button type="button" class="ux-filter-btn" data-paper-filter="quantum" onclick="filterPaperCards('quantum', this)">⚛ Quantum VI–LI (46)</button>
@@ -4592,6 +4708,7 @@
           <button type="button" class="ux-filter-btn" data-paper-filter="clinician" onclick="filterPaperCards('clinician', this)">🩺 Clinician &amp; PPI (1)</button>
           <button type="button" class="ux-filter-btn" data-paper-filter="all" onclick="filterPaperCards('all', this)">All 52 Cards</button>
           <button type="button" class="ux-filter-btn" style="border-color:rgba(56,214,196,0.45);color:var(--signal);" onclick="if(window.showAllPapersCompact)window.showAllPapersCompact()">☰ Compact Index (56)</button>
+          <button id="catalog-jump-reader-btn" type="button" class="ux-filter-btn" style="border-color:rgba(244,174,66,0.42);color:var(--amber);margin-left:auto;" onclick="if(window.jumpToPdfReader)window.jumpToPdfReader()">↑ PDF Reader</button>
         </div>
         <div class="paper-catalog-controls">
           <label for="paperCatalogSearch" class="sr-only">Search all 56 publications and briefings</label>
@@ -8810,13 +8927,32 @@ res = haiqu.run(qc_comp, shots=4096, postprocess="bitflip_local_search", objecti
         }
       });
 
+      function scrollSidebarButtonIntoView(targetBtn) {
+        const scroller = document.getElementById("readerSidebarScroll");
+        if (!scroller || !targetBtn) return;
+        const sRect = scroller.getBoundingClientRect();
+        const bRect = targetBtn.getBoundingClientRect();
+        if (bRect.top < sRect.top + 8) {
+          scroller.scrollTo({
+            top: Math.max(0, scroller.scrollTop + (bRect.top - sRect.top) - 12),
+            behavior: "smooth"
+          });
+        } else if (bRect.bottom > sRect.bottom - 8) {
+          scroller.scrollTo({
+            top: Math.max(0, scroller.scrollTop + (bRect.bottom - sRect.bottom) + 12),
+            behavior: "smooth"
+          });
+        }
+      }
+      window.scrollSidebarButtonIntoView = scrollSidebarButtonIntoView;
+
       docTabBtns.forEach(btn => {
         btn.addEventListener("click", () => {
           ensurePanelVisible();
           if (allDocsDrawer && window.innerWidth < 980) allDocsDrawer.open = false;
           activeDoc = btn.dataset.readerDoc || "v3_0_exposome_companion";
           loadCurrentDoc(1);
-          btn.scrollIntoView({ block: "nearest", behavior: "smooth" });
+          scrollSidebarButtonIntoView(btn);
         });
       });
 
@@ -8827,7 +8963,7 @@ res = haiqu.run(qc_comp, shots=4096, postprocess="bitflip_local_search", objecti
           activeDoc = btn.dataset.pinDoc || "v3_0_exposome_companion";
           loadCurrentDoc(1);
           const matchSide = document.querySelector('.reader-doc-btn[data-reader-doc="' + activeDoc + '"]');
-          if (matchSide) matchSide.scrollIntoView({ block: "nearest", behavior: "smooth" });
+          if (matchSide) scrollSidebarButtonIntoView(matchSide);
         });
       });
 
@@ -11029,6 +11165,16 @@ res = haiqu.run(qc_comp, shots=4096, postprocess="bitflip_local_search", objecti
 
     // === OpenCareQ v1.9.0 4-Hub Tab Switcher, CP 1350 Studio & Automatic #hash Deep-Link Router ===
     function activateShiftTab(hubId, paneId, updateScroll) {
+      if (typeof window.ensureBodyScrollUnlocked === "function") {
+        window.ensureBodyScrollUnlocked();
+      } else {
+        const fsP = document.getElementById("paper-preview-panel");
+        const lbM = document.getElementById("img-lightbox");
+        if ((!fsP || !fsP.classList.contains("fullscreen")) && (!lbM || !lbM.classList.contains("open"))) {
+          if (document.body.style.overflow === "hidden") document.body.style.overflow = "";
+          if (document.documentElement.style.overflow === "hidden") document.documentElement.style.overflow = "";
+        }
+      }
       const hub = document.getElementById(hubId);
       if (!hub) return;
       hub.querySelectorAll(".shift-tab-btn").forEach(btn => {
