@@ -1891,19 +1891,37 @@ html, body {
   }
 }
 
-/* Scannable Below-Reader Catalog Cards (Eliminates 650px Prose Walls in Bento Grid) */
-#papersCatalogGrid:not(.compact-view) .paper-card .pill {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+/* Scannable Editorial Below-Reader Paper Card Boxes (Zero Stadium Pill Blobs) */
+#papersCatalogGrid .paper-card .pill {
+  border-radius: 6px !important;
+  display: block;
+  max-width: 100%;
+  white-space: nowrap;
   overflow: hidden;
-  white-space: normal;
-  line-height: 1.38;
+  text-overflow: ellipsis;
+  padding: 0.2rem 0.52rem;
+  font-size: 0.71rem;
+  line-height: 1.35;
+}
+#papersCatalogGrid .paper-card.pcard-hydrated .pill {
+  display: none !important;
 }
 #papersCatalogGrid:not(.compact-view) .paper-card h3 {
-  font-size: 1.04rem;
-  line-height: 1.35;
-  margin: 0.42rem 0 0.38rem;
+  font-family: var(--font-sans, sans-serif);
+  font-size: 0.97rem;
+  font-weight: 700;
+  line-height: 1.36;
+  letter-spacing: -0.01em;
+  color: #f0faf8;
+  margin: 0.25rem 0 0.32rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+#papersCatalogGrid:not(.compact-view) .paper-card.abstract-expanded h3 {
+  -webkit-line-clamp: unset;
+  display: block;
 }
 #papersCatalogGrid:not(.compact-view) .paper-card:not(.abstract-expanded) p {
   display: -webkit-box;
@@ -1914,18 +1932,40 @@ html, body {
 #papersCatalogGrid:not(.compact-view) .paper-card:not(.abstract-expanded) .paper-meta-list {
   display: none;
 }
+#papersCatalogGrid.compact-view .pcard-series-kicker {
+  display: none !important;
+}
+#papersCatalogGrid.compact-view .paper-card h3 {
+  font-family: var(--font-sans, sans-serif);
+  font-size: 0.94rem;
+  font-weight: 700;
+  margin: 0.2rem 0 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+#papersCatalogGrid.compact-view .pcard-actions-bar {
+  border-top: none;
+  padding-top: 0;
+  margin-top: 0;
+  flex-shrink: 0;
+}
 .paper-abstract-toggle {
   appearance: none;
   border: none;
   background: transparent;
   color: #5ce6d6;
   font-family: var(--font-mono, monospace);
-  font-size: 0.72rem;
+  font-size: 0.71rem;
   font-weight: 700;
-  padding: 0.15rem 0;
-  margin-bottom: 0.35rem;
+  padding: 0.2rem 0 0.05rem;
+  margin-top: 0.18rem;
   cursor: pointer;
   text-align: left;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
 }
 .paper-abstract-toggle:hover {
   color: #f7be63;

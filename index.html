@@ -329,46 +329,172 @@
     .btn-ghost { background: transparent; color: var(--ink-muted); }
 
     .papers-grid {
-      margin-top: 1.4rem;
+      margin-top: 0.9rem;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 1.1rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+      align-items: stretch;
     }
-    @media (max-width: 980px) {
-      .papers-grid { grid-template-columns: 1fr; }
+    @media (max-width: 1120px) {
+      .papers-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      .papers-grid { grid-template-columns: minmax(0, 1fr); }
     }
     .paper-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.35rem;
+      background: linear-gradient(170deg, rgba(18, 36, 42, 0.90) 0%, rgba(10, 21, 25, 0.96) 100%);
+      border: 1px solid rgba(158, 183, 180, 0.18);
+      border-radius: 12px;
+      padding: 0.95rem 1.05rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 1.1rem;
+      gap: 0.65rem;
+      min-width: 0;
     }
     .paper-card.featured {
-      border-color: var(--border-strong);
-      box-shadow: 0 12px 32px -18px rgba(56, 214, 196, 0.45);
+      border-color: rgba(56, 214, 196, 0.38);
+      box-shadow: 0 14px 34px -18px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    /* Zero-FOUC & Zero-Cache-Lag Guard: Never allow multi-line 999px stadium pill blobs inside .paper-card */
+    .paper-card .pill {
+      border-radius: 6px !important;
+      display: block;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding: 0.2rem 0.52rem;
+      font-size: 0.71rem;
+      line-height: 1.35;
+    }
+    .paper-card.pcard-hydrated .pill {
+      display: none !important;
+    }
+    .pcard-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      min-width: 0;
+    }
+    .pcard-id-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #6df2e2;
+      background: rgba(56, 214, 196, 0.12);
+      border: 1px solid rgba(56, 214, 196, 0.34);
+      padding: 0.18rem 0.5rem;
+      border-radius: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+    .paper-card--amber .pcard-id-badge {
+      color: #f7be63;
+      background: rgba(244, 174, 66, 0.13);
+      border-color: rgba(244, 174, 66, 0.38);
+    }
+    .pcard-meta-chips {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.26rem;
+      flex-shrink: 0;
+    }
+    .pcard-meta-chip {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #cbdcd9;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(158, 183, 180, 0.2);
+      padding: 0.12rem 0.38rem;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+    .pcard-meta-chip--gold {
+      color: #f7be63;
+      background: rgba(244, 174, 66, 0.10);
+      border-color: rgba(244, 174, 66, 0.30);
+    }
+    .pcard-series-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: rgba(158, 183, 180, 0.78);
+      margin: 0.38rem 0 0.12rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .paper-card h3 {
-      font-family: var(--font-display);
-      font-size: 1.45rem;
-      margin: 0.65rem 0 0.35rem;
-      letter-spacing: 0.02em;
+      font-family: var(--font-sans);
+      font-size: 0.97rem;
+      font-weight: 700;
+      line-height: 1.36;
+      letter-spacing: -0.01em;
+      color: #f0faf8;
+      margin: 0.25rem 0 0.32rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .paper-card.abstract-expanded h3 {
+      -webkit-line-clamp: unset;
+      display: block;
     }
     .paper-card p {
-      margin: 0.4rem 0 0;
-      font-size: 0.9rem;
-      color: var(--ink-muted);
+      margin: 0.2rem 0 0;
+      font-size: 0.81rem;
+      line-height: 1.48;
+      color: rgba(176, 201, 198, 0.90);
+    }
+    .paper-card:not(.abstract-expanded) p {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .paper-card:not(.abstract-expanded) p code {
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: #d6efec;
+      font-size: 0.78rem;
     }
     .paper-meta-list {
-      margin: 0.7rem 0 0;
-      padding-left: 1.1rem;
-      font-size: 0.83rem;
+      margin: 0.55rem 0 0;
+      padding-left: 1rem;
+      font-size: 0.78rem;
       color: var(--ink-muted);
     }
-    .paper-meta-list li { margin-bottom: 0.25rem; }
+    .paper-card:not(.abstract-expanded) .paper-meta-list {
+      display: none;
+    }
+    .paper-meta-list li { margin-bottom: 0.22rem; }
+    .pcard-actions-bar {
+      display: flex !important;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.28rem !important;
+      padding-top: 0.52rem;
+      margin-top: auto;
+      border-top: 1px solid rgba(158, 183, 180, 0.13);
+    }
+    .pcard-actions-bar .btn-sm {
+      font-size: 0.71rem;
+      padding: 0.25rem 0.48rem;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
 
     .reader-panel {
       margin-top: 1.05rem;
@@ -4225,12 +4351,12 @@
         <!-- Categorized Publication Catalog Filter (Curated 6-Card Flagship Bento + Live Search + View Toggle) -->
         <div class="ux-filter-bar" role="group" aria-label="Filter publication cards by category">
           <span class="ux-filter-lbl">Catalog Cards:</span>
-          <button type="button" class="ux-filter-btn active" data-paper-filter="featured" onclick="filterPaperCards('featured', this)">★ Featured &amp; Grant Pack (6)</button>
-          <button type="button" class="ux-filter-btn" data-paper-filter="quantum" onclick="filterPaperCards('quantum', this)">⚛ Quantum &amp; Clinical VI–LI (46)</button>
-          <button type="button" class="ux-filter-btn" data-paper-filter="core" onclick="filterPaperCards('core', this)">🏛 Core Architecture &amp; Trials I–V (5)</button>
-          <button type="button" class="ux-filter-btn" data-paper-filter="clinician" onclick="filterPaperCards('clinician', this)">🩺 Plain-English &amp; PPI Pack (1)</button>
-          <button type="button" class="ux-filter-btn" data-paper-filter="all" onclick="filterPaperCards('all', this)">Show All 52 Cards (56 Docs)</button>
-          <button type="button" class="ux-filter-btn" style="border-color:rgba(56,214,196,0.45);color:var(--signal);" onclick="if(window.showAllPapersCompact)window.showAllPapersCompact()">☰ Compact Directory (All 56)</button>
+          <button type="button" class="ux-filter-btn active" data-paper-filter="featured" onclick="filterPaperCards('featured', this)">★ Featured (6)</button>
+          <button type="button" class="ux-filter-btn" data-paper-filter="quantum" onclick="filterPaperCards('quantum', this)">⚛ Quantum VI–LI (46)</button>
+          <button type="button" class="ux-filter-btn" data-paper-filter="core" onclick="filterPaperCards('core', this)">🏛 Core I–V (5)</button>
+          <button type="button" class="ux-filter-btn" data-paper-filter="clinician" onclick="filterPaperCards('clinician', this)">🩺 Clinician &amp; PPI (1)</button>
+          <button type="button" class="ux-filter-btn" data-paper-filter="all" onclick="filterPaperCards('all', this)">All 52 Cards</button>
+          <button type="button" class="ux-filter-btn" style="border-color:rgba(56,214,196,0.45);color:var(--signal);" onclick="if(window.showAllPapersCompact)window.showAllPapersCompact()">☰ Compact Index (56)</button>
         </div>
         <div class="paper-catalog-controls">
           <label for="paperCatalogSearch" class="sr-only">Search all 56 publications and briefings</label>

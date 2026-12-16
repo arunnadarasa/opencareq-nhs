@@ -341,7 +341,7 @@
     if (q) {
       // When typing a search query, search across ALL paper cards regardless of category tab!
       grid.querySelectorAll(".paper-card").forEach(function (card) {
-        const hay = (card.textContent || "").toLowerCase();
+        const hay = (card.dataset.fullSearch || card.textContent || "").toLowerCase();
         const match = tokens.every(function (t) { return hay.indexOf(t) !== -1; });
         card.classList.toggle("paper-search-hidden", !match);
         if (match) {
@@ -536,23 +536,168 @@
     }, 40);
   };
 
+  function extractCardHeaderMeta(pillText, openDocKey) {
+    const raw = (pillText || "").replace(/\s+/g, " ").trim();
+    const pagesM = raw.match(/(?:·|\()\s*(\d+\s*pp?\.)/i) || raw.match(/(?:^|\s)(\d+\s*pp\.)/i);
+    const receiptM = raw.match(/Receipt\s*#(\d+)/i);
+    const verM = raw.match(/\b(v\d+\.\d+(?:\.\d+)?)\b/i);
+    const citesM = raw.match(/\b(\d+)\s+(?:Audited\s+)?Citations\b/i);
+
+    let idLabel = "";
+    const paperM = raw.match(/(?:Companion\s+|Milestone\s+)?(Paper\s+[IVXLCDM]+|Protocol\s+[IVXLCDM]+)/i);
+    if (paperM) {
+      idLabel = "⚛ " + paperM[1];
+      if (verM) idLabel += " · " + verM[1];
+    } else if (/1-Page|Boardroom\s+Executive/i.test(raw) || openDocKey === "clinical_quantum_advantage_exec_summary_1p") {
+      idLabel = "📋 1p Exec Summary";
+    } else if (/Grant\s+Dossier|Nine-Pillar/i.test(raw) || openDocKey === "nine_pillars_grant_dossier") {
+      idLabel = "📄 2p Grant Dossier";
+    } else if (/Plain-English|Clinician|PPI/i.test(raw)) {
+      idLabel = "🩺 Clinician & PPI Pack";
+    } else if (/Monograph/i.test(raw) || openDocKey === "opencareq") {
+      idLabel = "📘 Paper I Monograph";
+    } else {
+      idLabel = raw.split("·")[0].replace(/\([^)]*\)/g, "").trim().slice(0, 32);
+    }
+
+    const oceanM = raw.match(/([A-Z][a-z]+(?:-[A-Z][a-z]+)?\s+Blue\s+Ocean)/);
+    return {
+      idLabel: idLabel,
+      receipt: receiptM ? ("#" + receiptM[1]) : "",
+      pages: pagesM ? pagesM[1] : "",
+      cites: citesM ? (citesM[1] + " refs") : "",
+      ocean: oceanM ? oceanM[1] : ""
+    };
+  }
+
+  function splitCardTitle(fullTitle, oceanTag) {
+    const raw = (fullTitle || "").replace(/\s+/g, " ").trim();
+    let kicker = oceanTag || "";
+    let concise = raw;
+
+    const towardM = raw.match(/^(Toward\s+[A-Za-z\s]+Quantum\s+Advantage)\s*:\s*(.+)$/i);
+    if (towardM) {
+      kicker = kicker ? (towardM[1] + " · " + kicker) : towardM[1];
+      const rest = towardM[2].trim();
+      const dashIdx = rest.indexOf(" — ");
+      if (dashIdx !== -1 && dashIdx < 115 && rest.length - dashIdx > 36) {
+        concise = rest.slice(dashIdx + 3).trim();
+      } else {
+        concise = rest;
+      }
+    } else {
+      const colonIdx = raw.indexOf(": ");
+      if (colonIdx > 14 && colonIdx < 78 && raw.length > 115) {
+        kicker = kicker || raw.slice(0, colonIdx).trim();
+        concise = raw.slice(colonIdx + 2).trim();
+      }
+    }
+    return { kicker: kicker, concise: concise, full: raw };
+  }
+
   function upgradePaperCardAbstractToggles() {
     const grid = document.getElementById("papersCatalogGrid");
     if (!grid) return;
     grid.querySelectorAll(".paper-card").forEach(function (card) {
       if (card.dataset.abstractWired === "1") return;
-      const p = card.querySelector("p");
-      if (!p || (p.textContent || "").trim().length < 220) return;
       card.dataset.abstractWired = "1";
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "paper-abstract-toggle";
-      btn.textContent = "▾ Show full abstract & provenance";
-      btn.addEventListener("click", function () {
-        const exp = card.classList.toggle("abstract-expanded");
-        btn.textContent = exp ? "▴ Collapse abstract" : "▾ Show full abstract & provenance";
-      });
-      p.insertAdjacentElement("afterend", btn);
+      card.dataset.fullSearch = (card.textContent || "").toLowerCase();
+
+      const bodyDiv = card.firstElementChild;
+      const pill = card.querySelector(".pill");
+      const h3 = card.querySelector("h3");
+      const p = card.querySelector("p");
+      const openBtn = card.querySelector("[data-open-doc]");
+      const openKey = openBtn ? (openBtn.getAttribute("data-open-doc") || "") : "";
+
+      if (pill && bodyDiv) {
+        const meta = extractCardHeaderMeta(pill.textContent || "", openKey);
+        const hdr = document.createElement("div");
+        hdr.className = "pcard-header-bar";
+        hdr.title = (pill.textContent || "").replace(/\s+/g, " ").trim();
+
+        const idSpan = document.createElement("span");
+        idSpan.className = "pcard-id-badge";
+        idSpan.textContent = meta.idLabel;
+        hdr.appendChild(idSpan);
+
+        const chipsWrap = document.createElement("span");
+        chipsWrap.className = "pcard-meta-chips";
+        if (meta.receipt) {
+          const rc = document.createElement("span");
+          rc.className = "pcard-meta-chip pcard-meta-chip--gold";
+          rc.textContent = meta.receipt;
+          chipsWrap.appendChild(rc);
+        }
+        if (meta.pages) {
+          const pg = document.createElement("span");
+          pg.className = "pcard-meta-chip";
+          pg.textContent = meta.pages;
+          chipsWrap.appendChild(pg);
+        } else if (meta.cites) {
+          const ct = document.createElement("span");
+          ct.className = "pcard-meta-chip";
+          ct.textContent = meta.cites;
+          chipsWrap.appendChild(ct);
+        }
+        hdr.appendChild(chipsWrap);
+        pill.insertAdjacentElement("beforebegin", hdr);
+        card.classList.add("pcard-hydrated");
+
+        if (h3) {
+          const tParts = splitCardTitle(h3.textContent || "", meta.ocean);
+          h3.dataset.fullTitle = tParts.full;
+          h3.dataset.conciseTitle = tParts.concise;
+          h3.title = tParts.full;
+          h3.textContent = tParts.concise;
+          if (tParts.kicker) {
+            const kEl = document.createElement("div");
+            kEl.className = "pcard-series-kicker";
+            kEl.textContent = tParts.kicker;
+            h3.insertAdjacentElement("beforebegin", kEl);
+          }
+        }
+      }
+
+      // Tidy bottom action bar into uniform compact buttons (preserving distinct labels on multi-doc pack cards)
+      const children = card.children;
+      if (children.length >= 2) {
+        const actionDiv = children[children.length - 1];
+        actionDiv.classList.add("pcard-actions-bar");
+        const openCount = actionDiv.querySelectorAll("[data-open-doc]").length;
+        const dlCount = actionDiv.querySelectorAll('a[download], a[href$=".pdf"]').length;
+        actionDiv.querySelectorAll("button, a").forEach(function (actEl) {
+          const origLabel = (actEl.textContent || "").replace(/\s+/g, " ").trim();
+          actEl.title = origLabel;
+          const href = (actEl.getAttribute("href") || "").toLowerCase();
+          if (actEl.hasAttribute("data-open-doc") && actEl.classList.contains("btn-primary") && openCount === 1) {
+            actEl.textContent = "📖 Read";
+          } else if ((actEl.hasAttribute("download") || href.slice(-4) === ".pdf") && dlCount === 1) {
+            actEl.textContent = "⬇ PDF";
+          } else if (href.indexOf("samskrift.com") !== -1) {
+            actEl.textContent = "☁ Cloud ↗";
+          } else if (href.slice(-5) === ".html") {
+            actEl.textContent = "🎛 Studio ↗";
+          } else if (href.slice(-5) === ".json") {
+            actEl.textContent = "✓ JSON";
+          }
+        });
+      }
+
+      if (p && (p.textContent || "").trim().length >= 160) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "paper-abstract-toggle";
+        btn.textContent = "▾ Full abstract & details";
+        btn.addEventListener("click", function () {
+          const exp = card.classList.toggle("abstract-expanded");
+          if (h3 && h3.dataset.fullTitle) {
+            h3.textContent = exp ? h3.dataset.fullTitle : (h3.dataset.conciseTitle || h3.dataset.fullTitle);
+          }
+          btn.textContent = exp ? "▴ Collapse abstract" : "▾ Full abstract & details";
+        });
+        p.insertAdjacentElement("afterend", btn);
+      }
     });
   }
 
